@@ -639,19 +639,64 @@ function addMissingBuiltins(s) {
     if (!removed.includes(bp.packId) && !s.packs.some(p => p.packId === bp.packId)) { const p = clone(bp); p.status = "Not Started"; s.packs.unshift(p); touch("packs", p.packId); }
   });
 }
+/* ---------- Records from older versions: every field the screens rely on is filled in, nothing is removed ---------- */
+const num = (...v) => { for (const x of v) if (x !== null && x !== undefined && x !== "" && isFinite(x)) return Number(x); return null; };
+const asList = x => Array.isArray(x) ? x : x === undefined || x === null || x === "" ? [] : [x];
+function fixQuestion(q, i) {
+  if (typeof q.stem !== "string") q.stem = String(q.stem || q.question || "");
+  if (!q.options || typeof q.options !== "object") q.options = {};
+  if (typeof q.answerKey !== "string") q.answerKey = String(q.answerKey || "");
+  if (!/^[a-d]?$/.test(q.answerKey)) q.answerKey = letterOf(q.answerKey) || "";
+  if (typeof q.qNo !== "string") q.qNo = String(q.qNo || "Q" + ((i || 0) + 1));
+  ["statements", "explanation", "extraSections", "questionImages", "explanationImages"].forEach(k => { if (q[k] !== undefined && !Array.isArray(q[k])) q[k] = asList(q[k]); });
+  if (q.meta && typeof q.meta !== "object") q.meta = { subject: String(q.meta) };
+  return q;
+}
+const CERTAINTY = c => { const t = String(c || ""); return /sure/i.test(t) ? "Sure" : /50/.test(t) ? "50-50" : /guess/i.test(t) ? "Guess" : "Untagged"; };
+/* The first engine kept totals in `summary` and used other names (title, totalSeconds, certainty, timeSpentSec, reason) */
+function fixAttempt(a, vault) {
+  const S = a.summary && typeof a.summary === "object" ? a.summary : {}, full = ["score", "maxScore", "total", "correct", "wrong", "unanswered", "elapsedSec", "timestamp"].every(k => typeof a[k] === "number" && isFinite(a[k])) && typeof a.packTitle === "string" && Array.isArray(a.items) && a.items.every(it => it && it.question && it.status && it.confidence && typeof it.marks === "number");
+  if (full) { a.items.forEach((it, i) => fixQuestion(it.question, i)); return false; }
+  const m = normMarking(a.marking) || (num(S.netScore) !== null ? { correct: 2, wrong: -2 / 3, unanswered: 0 } : GS_MARKING);
+  a.items = asList(a.items).filter(it => it && it.question && typeof it.question === "object");
+  a.items.forEach((it, i) => {
+    const q = fixQuestion(it.question, i), v = vault[q.id] || {};
+    if (it.selected === undefined) it.selected = null;
+    if (!it.status) it.status = !q.answerKey ? "nokey" : it.selected === null ? "unanswered" : it.selected === q.answerKey ? "correct" : "wrong";
+    if (it.firstSelected === undefined) it.firstSelected = it.selected;
+    it.flips = num(it.flips) || 0; it.confidence = CONF_LABEL[it.confidence] ? it.confidence : CERTAINTY(it.confidence || it.certainty);
+    it.timeSec = num(it.timeSec, it.timeSpentSec) || 0; it.marks = typeof it.marks === "number" ? it.marks : m[it.status] || 0;
+    it.mistakeTag = it.mistakeTag || (it.status !== "correct" && (v.mistakeTag || v.reason)) || ""; it.note = it.note || (it.status !== "correct" && v.note) || "";
+  });
+  const c = s => a.items.filter(it => it.status === s).length, has = a.items.length > 0;
+  a.correct = num(a.correct, S.correct, c("correct")); a.wrong = num(a.wrong, S.wrong, c("wrong")); a.unanswered = num(a.unanswered, S.unanswered, c("unanswered"));
+  a.total = num(a.total, S.total, has ? a.items.length : a.correct + a.wrong + a.unanswered);
+  a.score = Number(num(a.score, S.netScore, a.netScore, a.correct * m.correct + a.wrong * m.wrong).toFixed(2)); a.maxScore = num(a.maxScore, S.maxScore, a.total * m.correct);
+  a.elapsedSec = num(a.elapsedSec, a.totalSeconds) || 0; a.packTitle = String(a.packTitle || a.title || "Earlier test");
+  const stamp = String(a.attemptId || "").match(/\d{12,}/), when = Date.parse(a.dateStr || a.date || a.timestamp || "");
+  a.timestamp = num(a.timestamp, stamp && stamp[0], when) || 0;
+  if (a.marking === undefined) a.marking = m;
+  return true;
+}
+function fixVault(v) {
+  fixQuestion(v.question);
+  let ch = false; const set = (k, val) => { if (v[k] === undefined) { v[k] = val; ch = true; } };
+  set("mistakeTag", v.reason || ""); set("note", ""); set("wrongCount", num(v.errorCount) || 1); set("lastStatus", "wrong"); set("packTitle", "");
+  return ch;
+}
 /* Accepts data from any version of this app (or a backup) and fills in what is missing. Unknown fields are kept. */
 function hydrate(d) {
   const s = { ...d }, old = !(d.schema >= 3);
   s.packs = (Array.isArray(d.packs) ? d.packs : []).filter(p => p && Array.isArray(p.questions));
-  s.attempts = (Array.isArray(d.attempts) ? d.attempts : []).filter(a => a && Array.isArray(a.items));
-  s.mistakeVault = {}; Object.entries(d.mistakeVault && typeof d.mistakeVault === "object" ? d.mistakeVault : {}).forEach(([id, v]) => { if (v && v.question) s.mistakeVault[id] = v; });
+  s.attempts = (Array.isArray(d.attempts) ? d.attempts : []).filter(a => a && typeof a === "object"); const repaired = { attempts: [], vault: [] };
+  s.mistakeVault = {}; Object.entries(d.mistakeVault && typeof d.mistakeVault === "object" ? d.mistakeVault : {}).forEach(([id, v]) => { if (v && v.question && typeof v.question === "object") { s.mistakeVault[id] = v; if (fixVault(v)) repaired.vault.push(id); } });
   const ids = new Set();
-  s.attempts.forEach((a, i) => { a.attemptId = String(a.attemptId || "att-" + (a.timestamp || 0)); while (ids.has(a.attemptId)) a.attemptId += "-" + i; ids.add(a.attemptId); });
+  s.attempts.forEach((a, i) => { const ch = fixAttempt(a, s.mistakeVault); a.attemptId = String(a.attemptId || "att-" + (a.timestamp || 0)); while (ids.has(a.attemptId)) a.attemptId += "-" + i; ids.add(a.attemptId); if (ch) repaired.attempts.push(a.attemptId); });
   s.attempts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
   const pids = new Set();
   s.packs.forEach((p, i) => {
     p.packId = String(p.packId || "pack-" + i + "-" + String(p.title || "").length); while (pids.has(p.packId)) p.packId += "-" + i; pids.add(p.packId);
-    p.title = String(p.title || "Untitled test");
+    p.title = String(p.title || "Untitled test"); p.questions = p.questions.filter(q => q && typeof q === "object"); p.questions.forEach((q, j) => { fixQuestion(q, j); if (!q.id) q.id = p.packId + "-Q" + (j + 1); });
     if (!STATUSES.includes(p.status)) p.status = s.attempts.some(a => a.packTitle === p.title) ? "Done" : "Not Started";
     p.isCurrentAffairs = !!p.isCurrentAffairs;
     // the previous version stored auto-detected topics on every question; they are derived live now
@@ -660,7 +705,7 @@ function hydrate(d) {
   s.customSubjects = (Array.isArray(d.customSubjects) ? d.customSubjects : []).filter(c => c && c.key && c.name).map(c => ({ ...c, key: String(c.key).replace(/[^\w-]/g, ""), name: String(c.name) }));
   s.customTopics = {}; Object.entries(d.customTopics && typeof d.customTopics === "object" ? d.customTopics : {}).forEach(([k, l]) => { if (Array.isArray(l)) s.customTopics[k] = l.map(t => typeof t === "string" ? { name: t, ca: false } : t).filter(t => t && t.name); });
   s.doneTopics = { ...(d.doneTopics || {}) }; s.doneSubjects = { ...(d.doneSubjects || {}) }; s.deletedBuiltins = Array.isArray(d.deletedBuiltins) ? d.deletedBuiltins : [];
-  s.schema = 3; return s;
+  s.schema = 3; hydrate.repaired = repaired; return s;
 }
 /* Adds everything from `b` that `a` does not have; `b` wins on the same record only when it is newer */
 function mergeStates(a, b) {
@@ -760,7 +805,7 @@ function legacySources(seen) {
       if (!raw || raw[0] !== "{") continue;
       let d; try { d = JSON.parse(raw); } catch (e) { continue; }
       const mine = [Array.isArray(d.packs), Array.isArray(d.attempts), d.mistakeVault && typeof d.mistakeVault === "object"].filter(Boolean).length >= 2;
-      const sig = raw.length + ":" + (d.updatedAt || 0);
+      const sig = "v3.1:" + raw.length + ":" + (d.updatedAt || 0);
       if (mine && (!seen || seen[key] !== sig)) out.push({ key, sig, d });
     }
   } catch (e) { /* localStorage blocked */ }
@@ -779,6 +824,7 @@ async function loadEverything() {
     await DB.open();
     const r = await DB.readAll(), first = !r.state, src = legacySources(r.state && r.state.legacySeen);
     state = r.state ? hydrate(r.state) : null;
+    if (state) { hydrate.repaired.attempts.forEach(id => touch("attempts", id)); hydrate.repaired.vault.forEach(id => touch("vault", id)); }
     src.forEach(s => { const h = hydrate(s.d); state = state ? mergeStates(state, h) : h; });
     if (!state) state = hydrate({});
     addMissingBuiltins(state);
@@ -788,7 +834,7 @@ async function loadEverything() {
       await writeDirty(dirty); dirty = freshDirty();
       if (src.length && !(await verifyStored())) throw new Error("the copy did not match the original");
       if (src.length) note = [`Your data moved to IndexedDB: ${plural(state.packs.length, "pack")}, ${plural(state.attempts.length, "attempt")}, ${plural(Object.keys(state.mistakeVault).length, "vault question")}.`];
-    } else if (dirty.packs.size) { await writeDirty(dirty); dirty = freshDirty(); }
+    } else if (dirty.packs.size || dirty.attempts.size || dirty.vault.size) { await writeDirty(dirty); dirty = freshDirty(); }
     sess = r.meta.session && r.meta.sessionLive ? { ...r.meta.session, ...r.meta.sessionLive } : null;
     openChannel();
   } catch (e) {
@@ -1019,7 +1065,8 @@ function switchView(v) {
   window.scrollTo(0, 0);
 }
 function renderDash() {
-  renderSide(); renderHero(); renderTopics(); renderPdfForm(); renderBuilder(); renderPacks(); renderHistory(); renderVault(); renderStorage(); renderMenus();
+  // one unreadable record may spoil its own card, never the whole page
+  [renderSide, renderHero, renderTopics, renderPdfForm, renderBuilder, renderPacks, renderHistory, renderVault, renderStorage, renderMenus].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); showToast("Part of this page could not be shown (" + e.message + "). Your data is safe.", true); } });
   // In a subject view the subject's own tests and practice tools come first, the PDF importer after them
   const L = $("col-left"), order = currentSubject ? ["packs", "topics", "builder", "pdf-dropzone", "import-card", "history"] : ["topics", "pdf-dropzone", "builder", "packs", "import-card", "history"];
   order.forEach(id => L.appendChild($(id)));
@@ -2409,7 +2456,14 @@ setInterval(() => { if (state && currentView === "dash") $("sync-text").textCont
   if (first) expanded.add(first.key);
   switchView("dash"); renderStatus(); $("boot").remove();
   if (note) showToast(...note); else if (activeSession) showToast("Your unfinished exam is safe. Press Resume Exam to continue; the clock was paused.");
-})().catch(e => { $("boot").innerHTML = "<div><b>Your saved data could not be opened.</b><br>" + esc((e && e.message) || e) + "<br><br>Nothing was deleted. Reload the page to try again.</div>"; });
+})().catch(e => { $("boot").innerHTML = "<div><b>Your saved data could not be opened.</b><br>" + esc((e && e.message) || e) + "<br><br>Nothing was deleted. Reload to try again, or save a copy of everything stored here.<br><br><button class='btn pri' id='boot-save'>Download my data</button></div>"; $("boot-save").onclick = rescue; });
+/* Works even when the app itself cannot start */
+async function rescue() {
+  const o = { indexedDB: null, localStorage: {} };
+  try { o.indexedDB = await DB.readAll(); } catch (e) { o.indexedDB = null; }
+  try { legacySources().forEach(s => { o.localStorage[s.key] = s.d; }); } catch (e) { /* blocked */ }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(o)], { type: "application/json" })); a.download = "UPSC_Quiz_Rescue_Copy.json"; a.click();
+}
 </script>
 </body>
 </html>
