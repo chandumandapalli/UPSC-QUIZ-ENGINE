@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0F172A" />
 <title>Master Prelims — Chandu's UPSC Hub</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F46E5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='13' font-weight='800' fill='%23fff'%3EMP%3C/text%3E%3C/svg%3E" />
-<script>try { if (localStorage.getItem("mp_theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) { /* storage blocked: light theme */ }</script>
+<script>{ let t = "dark"; try { if (localStorage.getItem("mp_mode") === "light") t = "light"; } catch (e) { /* storage blocked */ } document.documentElement.dataset.theme = t; }</script>
 <style>
   :root {
     color-scheme: light;
@@ -344,6 +344,16 @@
     .xret { padding: 14px 12px 44px; } .xk { gap: 10px; } .xk .xc { padding: 12px 13px; } .xk .v { font-size: 22px; } .xk .v span { font-size: 14px; } .xk .d { font-size: 12.5px; gap: 3px 9px; } .xmb { flex-basis: 100%; max-width: none; } .x2 .xc { padding: 16px; } .xf2 { gap: 9px; } .xf2 > div { padding: 10px; } .xqc { padding: 18px 16px; } .xso.c4, .xso.c2 { grid-template-columns: minmax(0,1fr); gap: 8px; } .xfb > div { width: 100%; } .xfb select, .xse { flex: 1 1 100%; width: 100%; } .xse input { width: 100%; } .xft { padding: 0 11px; font-size: 13px; }
   }
   @media (max-width: 380px) { .xfoot, .xfoot > div { gap: 5px; } .xfoot .xb { padding: 0 8px; font-size: 12.5px; } .xfoot .xb svg.i { width: 14px; height: 14px; } }
+
+  /* ---------- Quick Subject Quiz ---------- */
+  .qz { --q-on: #eff6ff; --q-tx: #2563eb; --q-off: #cbd5e1; --q-tag: #4f46e5; border-left: 3px solid #2563eb; border-radius: 14px; padding: 18px 22px; } [data-theme=dark] .qz { --q-on: #18294b; --q-tx: #93c5fd; --q-off: #586782; --q-tag: var(--i-tx); border-left-color: #3b76f0; }
+  .qz-h, .qz-h > div, .qz-f { display: flex; align-items: center; flex-wrap: wrap; } .qz-h { justify-content: space-between; gap: 6px 12px; } .qz-h > div { gap: 6px 12px; } .qz-tag { font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--q-tag); background: var(--i-bg); border-radius: 99px; padding: 3px 10px; } .qz-bank { font-size: 12.5px; color: var(--muted); }
+  .qz-s { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 16px; } .qz-s button { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 500; line-height: 19px; color: var(--body); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .15s, background .15s; } .qz-s button:hover { box-shadow: inset 0 0 0 1px var(--faint); } .qz-s button.none { color: var(--faint); } .qz-s button.on { color: var(--q-tx); font-weight: 600; background: var(--q-on); box-shadow: inset 0 0 0 1.5px #2563eb; } .qz-s span { min-width: 0; overflow-wrap: anywhere; } .qz-s svg.i { width: 14px; height: 14px; stroke-width: 2.2; }
+  .qz-f { justify-content: space-between; gap: 12px; border-top: 1px solid var(--soft-2); padding-top: 14px; } .qz-n { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; } .qz-n > span { font-size: 13px; color: var(--muted); margin-right: 4px; } .qz-n small { font-size: 12px; color: var(--faint); margin-left: 4px; }
+  .qz-n button { min-width: 36px; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--body); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; transition: border-color .15s, background .15s; } .qz-n button:hover:not(:disabled) { border-color: var(--faint); } .qz-n button.on, .qz-n button.on:hover { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 700; } .qz-n button:disabled { opacity: 1; background: var(--soft); color: var(--q-off); }
+  .qz-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-left: auto; } .qz-m { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .qz-m svg.i { width: 15px; height: 15px; }
+  .qz-b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 18px; border-radius: 10px; background: #2563eb; color: #fff; font-size: 13.5px; font-weight: 700; line-height: 20px; white-space: nowrap; transition: background .15s; } .qz-b:hover:not(:disabled) { background: #1d4ed8; } .qz-b:disabled { opacity: 1; background: var(--soft-2); color: var(--muted); } .qz-b svg.i { width: 16px; height: 16px; stroke-width: 2; }
+  @media (max-width: 640px) { .qz { padding: 16px; } .qz-n { gap: 4px; } .qz-n > span { margin-right: 2px; } .qz-n small { margin-left: 2px; } .qz-n button { min-width: 33px; padding: 0 6px; } .qz-go { width: 100%; justify-content: space-between; } .qz-b { flex: 1 1 auto; } }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -357,7 +367,7 @@
       <div class="ag-logo"><span class="mp">MP</span>Master Prelims</div>
       <div class="ag-hero"><h1>Crack UPSC Prelims with Precision.</h1><p>Your personal, distraction-free mock test &amp; retrospection command center.</p></div>
       <ul class="ag-feats">
-        <li><span class="ag-i v"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span><div><b>1. Verbatim PDF Engine</b><small>Auto-parses ForumIAS, Sarrthi IAS &amp; PYQ PDFs with tables &amp; diagrams</small></div></li>
+        <li><span class="ag-i v"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span><div><b>1. Verbatim PDF Engine</b><small>Auto-parses PYQ PDFs with tables &amp; diagrams</small></div></li>
         <li><span class="ag-i c"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.500"/><circle cx="12" cy="12" r="2.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><div><b>2. Smart Mistake Vault</b><small>Tracks certainty, option flips &amp; weak topics automatically</small></div></li>
         <li><span class="ag-i s"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18.500H7a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 18 10.500a4 4 0 0 1 .5 7.970"/><path d="M9.500 15.500a3 3 0 0 1 5.200-1.600M14.900 12v2h-2M14.600 17.600a3 3 0 0 1-5.200 1.500M9.200 21v-2h2"/></svg></span><div><b>3. Private Cloud Sync</b><small>Resume tests seamlessly across laptop &amp; phone via Gmail</small></div></li>
       </ul>
@@ -405,7 +415,7 @@
 
     <main class="main"><div class="main-in">
       <div id="tab-packs"><div class="hello" id="hello"></div>
-        <div class="cols"><section class="lib" id="packs" aria-label="Your Test Library"></section><div class="col"><section class="card" id="perf"></section><section class="card" id="weak"></section></div></div></div>
+        <div class="cols"><div class="col"><section class="card qz" id="quick" aria-label="Quick Subject Quiz"></section><section class="lib" id="packs" aria-label="Your Test Library"></section></div><div class="col"><section class="card" id="perf"></section><section class="card" id="weak"></section></div></div></div>
       <div id="tab-subject" class="hidden"><div id="hero"></div><section class="card" id="topics"></section><section class="lib" id="s-packs"></section></div>
       <div id="tab-builder" class="hidden"></div>
       <div id="tab-vault" class="hidden"><div class="vh"><h1>Mistake Vault</h1><p id="va-count"></p></div>
@@ -678,7 +688,8 @@ function hydrate(d) {
   s.customTopics = {}; Object.entries(d.customTopics && typeof d.customTopics === "object" ? d.customTopics : {}).forEach(([k, l]) => { if (Array.isArray(l)) s.customTopics[k] = l.map(t => typeof t === "string" ? { name: t, ca: false } : t).filter(t => t && t.name); });
   s.doneTopics = { ...(d.doneTopics || {}) }; s.doneSubjects = { ...(d.doneSubjects || {}) }; s.deletedBuiltins = Array.isArray(d.deletedBuiltins) ? d.deletedBuiltins : [];
   const pf = d.prefs && typeof d.prefs === "object" ? d.prefs : {};
-  s.prefs = { theme: pf.theme === "dark" ? "dark" : "light", fs: Math.max(.85, Math.min(1.45, Number(pf.fs) || 1)), rail: !!pf.rail };
+  s.prefs = { theme: pf.picked && pf.theme === "light" ? "light" : "dark", picked: !!pf.picked, // dark unless you chose light yourself
+    fs: Math.max(.85, Math.min(1.45, Number(pf.fs) || 1)), rail: !!pf.rail };
   delete s.sessions; s.schema = 3; hydrate.repaired = repaired; return s;
 }
 /* Adds everything from `b` that `a` does not have; `b` wins on the same record only when it is newer */
@@ -791,7 +802,7 @@ function applyPrefs() {
   const p = state.prefs, root = document.documentElement; root.dataset.theme = p.theme; root.style.setProperty("--fs", p.fs); document.body.classList.toggle("rail", p.rail);
   document.querySelector("meta[name=theme-color]").content = p.theme === "dark" ? "#0b1120" : "#0F172A";
   document.querySelectorAll("#theme-btn, .theme-ic").forEach(b => { b.innerHTML = svg(p.theme === "dark" ? ICON.sun : ICON.moon); b.title = p.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"; b.setAttribute("aria-label", b.title); });
-  try { localStorage.setItem("mp_theme", p.theme); } catch (e) { /* blocked */ }
+  try { localStorage.setItem("mp_mode", p.theme); localStorage.removeItem("mp_theme"); } catch (e) { /* blocked */ }
 }
 function setPref(k, v) { state.prefs[k] = v; applyPrefs(); saveState(); }
 let channel = null, stale = false;
@@ -892,7 +903,7 @@ function smallUnits() {
   const m = new Map();
   state.customSubjects.forEach(c => m.set("cs:" + c.key, c)); Object.entries(state.customTopics).forEach(([k, l]) => l.forEach(t => m.set("ct:" + topicKey(k, t.name), { k, ...t })));
   Object.entries(state.doneTopics).forEach(([k, v]) => { if (v) m.set("dt:" + k, v); }); Object.entries(state.doneSubjects).forEach(([k, v]) => { if (v) m.set("ds:" + k, v); });
-  state.deletedBuiltins.forEach(id => m.set("db:" + id, 1)); m.set("pf:theme", state.prefs.theme); return m;
+  state.deletedBuiltins.forEach(id => m.set("db:" + id, 1)); if (state.prefs.picked) m.set("pf:mode", state.prefs.theme); return m;
 }
 const kindOf = k => k.slice(0, k.indexOf(":")), idOf = k => k.slice(k.indexOf(":") + 1);
 /* Notes what changed since the last save. `first` is the time given to units never seen before (1 = "older than anything in the cloud"). */
@@ -907,7 +918,7 @@ function track(d, first) {
     d.attempts.forEach(id => { const a = attemptById(id); if (a) rec("a:" + id, "a", a); else mark("a:" + id, 0); });
     d.vault.forEach(id => { const v = state.mistakeVault[id]; if (v) rec("v:" + id, "v", v); else mark("v:" + id, 0); });
   }
-  smallUnits().forEach((v, k) => { const known = U[k]; mark(k, hash(JSON.stringify(v))); if (first && !known && k === "pf:theme" && v === "light") U[k][1] = 0; }); // a default never beats a choice
+  smallUnits().forEach((v, k) => mark(k, hash(JSON.stringify(v))));
   Object.keys(U).forEach(k => { if (U[k][0] && !seen.has(k) && (d.all ? !k.startsWith("s:") : /^(?:cs|ct|dt|ds|db|pf):/.test(k))) mark(k, 0); });
 }
 function trackAll() {
@@ -1050,7 +1061,7 @@ function applyCloud(R, packs, texts) {
       else if (kind === "ct") { const sk = gone ? id.slice(0, id.indexOf("::")) : v.k, l = state.customTopics[sk] = (state.customTopics[sk] || []).filter(t => topicKey(sk, t.name) !== id); if (!gone) { const { k: _, ...t } = v; l.push(t); } if (!l.length) delete state.customTopics[sk]; }
       else if (kind === "dt" || kind === "ds") { const m = kind === "dt" ? state.doneTopics : state.doneSubjects; if (gone) delete m[id]; else m[id] = v; }
       else if (kind === "db") { state.deletedBuiltins = state.deletedBuiltins.filter(x => x !== id); if (!gone) { state.deletedBuiltins.push(id); if (packById(id)) { state.packs = state.packs.filter(p => p.packId !== id); d.packs.add(id); } } }
-      else if (k === "pf:theme") { if (!gone) { state.prefs.theme = v === "dark" ? "dark" : "light"; prefs = true; } }
+      else if (k === "pf:mode") { if (!gone) { state.prefs.theme = v === "light" ? "light" : "dark"; state.prefs.picked = true; prefs = true; } }
       else return;
       U[k] = [gone ? 0 : hash(JSON.stringify(v)), ts]; n++;
     }
@@ -1344,7 +1355,7 @@ const VIEWS = ["packs", "subject", "builder", "vault", "analytics"];
 function renderDash() {
   const view = dashTab === "packs" && currentSubject ? "subject" : dashTab;
   VIEWS.forEach(k => $("tab-" + k).classList.toggle("hidden", k !== view));
-  const parts = { packs: [renderHello, renderPacks, renderPerf, renderWeak], subject: [renderBanner, renderTopics, renderPacks], builder: [renderBuilder], vault: [renderVault], analytics: [renderAnalytics, renderHistory] }[view];
+  const parts = { packs: [renderHello, renderQuick, renderPacks, renderPerf, renderWeak], subject: [renderBanner, renderTopics, renderPacks], builder: [renderBuilder], vault: [renderVault], analytics: [renderAnalytics, renderHistory] }[view];
   // one unreadable record may spoil its own card, never the whole page
   [renderSide, ...parts, renderStorage, renderMenus].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); showToast("Part of this page could not be shown (" + e.message + "). Your data is safe.", true); } });
 }
@@ -1433,6 +1444,48 @@ function builderEntries() {
   };
   return [...selected].filter(k => pool.topics.has(k)).map(k => pool.topics.get(k).entries.filter(ok));
 }
+/* ---------- Dashboard: Quick Subject Quiz ----------
+   A random timed quiz from everything already in the library. It uses the normal exam, submit and retrospection screens. */
+const QUICK_MIX = "*gs", QUICK_COUNTS = [10, 20, 30, 40, 50], QUICK_TYPE = "Quick Quiz";
+let quick = { subj: null, count: 20 };
+const quickSubjects = () => [...DEFAULT_SUBJECTS.filter(s => s.key !== "full"), ...SUBJECTS.filter(s => s.custom)].map(s => [s.key, s.name]).concat([[QUICK_MIX, "All GS Mix"]]);
+const isHistName = s => DEFAULT_TOPICS.history.some(t => t.toLowerCase() === s.name.trim().toLowerCase().replace(/\band\b/, "&"));
+/* Every question that belongs to a subject, by its own subject or by its test's subject, each one once */
+function getQuickSubjectPool(key) {
+  const all = cache.quick || (cache.quick = new Map()); if (all.has(key)) return all.get(key);
+  const out = new Map(), keys = new Set([key]), of = v => SUBJ[v] ? v : v && v !== "auto" ? matchSubject(v) : null;
+  if (key === "history") SUBJECTS.forEach(s => { if (s.custom && isHistName(s)) keys.add(s.key); }); // "Art & Culture" added as its own subject is still history
+  state.packs.forEach(p => {
+    const pi = packInfo(p), ps = of(p.subject), csat = ps === "csat" || pi.type === T_CSAT;
+    p.questions.forEach(q => {
+      const c = classify(q), own = key === QUICK_MIX ? !csat && c.subject !== "csat" : keys.has(c.subject) || keys.has(ps) || (key === "current" && (p.isCurrentAffairs || pi.caTopics.has(topicKey(c.subject, c.topic))));
+      if (!own) return; const k = contentKey(q), e = out.get(k);
+      if (!e) out.set(k, { key: k, q }); else if (!e.q.answerKey && q.answerKey) e.q = q; // of two copies, the one with an answer key is served
+    });
+  });
+  const list = [...out.values()]; all.set(key, list); return list;
+}
+/* The largest preset the bank can fill. A bank under 10 questions keeps the choice and is served whole. */
+const quickFit = (want, have) => have >= want || have < 10 ? want : Math.max(...QUICK_COUNTS.filter(n => n <= have));
+function quickPlan() {
+  const subs = quickSubjects(), size = k => getQuickSubjectPool(k).length; if (quick.subj && !subs.some(s => s[0] === quick.subj)) quick.subj = null;
+  const key = quick.subj || (subs.find(s => size(s[0])) || subs[0])[0], have = size(key), count = quickFit(quick.count, have), n = Math.min(count, have, 50), csat = key === "csat";
+  return { subs, size, key, name: subs.find(s => s[0] === key)[1], have, count, n, csat, marking: csat ? CSAT_MARKING : GS_MARKING, minutes: Math.ceil((n || count) * (csat ? 1.5 : 1.2) - 1e-9) };
+}
+function renderQuick() {
+  const P = quickPlan(), few = `Only ${plural(P.have, "Q")} available in this subject`;
+  $("quick").innerHTML = `<div class="qz-h"><div><h2>Quick Subject Quiz</h2><span class="qz-tag">Randomized • No Upload Needed</span></div><span class="qz-bank" role="status">${plural(P.have, "Q")} in ${esc(P.key === QUICK_MIX ? "All GS" : P.name)} bank</span></div>
+    <div class="qz-s" role="group" aria-label="Subject">${P.subs.map(([k, t]) => `<button class="${k === P.key ? "on" : P.size(k) ? "" : "none"}" aria-pressed="${k === P.key}" data-act="quick-subj" data-arg="${esc(k)}" title="${plural(P.size(k), "question")}">${k === P.key ? svg(ICON.check) : ""}<span>${esc(t)}</span></button>`).join("")}</div>
+    <div class="qz-f"><div class="qz-n" role="group" aria-label="Number of questions"><span>Questions:</span>${QUICK_COUNTS.map(c => { const on = c === P.count && c <= P.have; return `<button class="${on ? "on" : ""}" aria-pressed="${on}" data-act="quick-count" data-arg="${c}" ${c > P.have ? `disabled title="${few}"` : ""}>${c}</button>`; }).join("")}<small>Max 50</small></div>
+      <div class="qz-go"><span class="qz-m">${svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.500 1.500M9.500 2.500h5"/>')}${P.minutes} min • ${signed(P.marking.correct)} / ${signed(P.marking.wrong)}</span><button class="qz-b" data-act="quick-start" ${P.n ? "" : "disabled"}>${P.n ? `Start ${P.n}Q Quiz${svg(ICON.arrR)}` : "Upload PDF to Unlock"}</button></div></div>`;
+}
+function pickQuickSubject(k) { quick.subj = k; quick.count = quickFit(quick.count, getQuickSubjectPool(k).length); renderQuick(); }
+function startQuickQuiz() {
+  const P = quickPlan(), vault = getVaultKeys(); if (!P.n) return;
+  const entries = shuffle(getQuickSubjectPool(P.key).slice()).slice(0, P.n).map(e => { const v = vault.get(e.key); return { q: clone(v && v.question.id !== e.q.id ? v.question : e.q), marking: P.marking }; }); // a mistake logged from another copy keeps its own vault record
+  launchExamSession({ title: `Quick ${P.name} Quiz (${P.n}Q Randomized)`, subject: P.key === QUICK_MIX ? "full" : P.key, entries, durationMinutes: P.minutes, testType: QUICK_TYPE });
+}
+
 function renderBuilder() {
   const pool = getPool(), avail = builderEntries().reduce((a, l) => a + l.length, 0), sel = [...selected].map(k => pool.topics.get(k)).filter(Boolean), full = k => pool.bySubject[k].topics.some(t => t.entries.length);
   if (!SUBJ[builderSubj]) builderSubj = (SUBJECTS.find(s => full(s.key)) || SUBJECTS[0]).key;
@@ -1496,7 +1549,7 @@ function packCard(p, i) {
 }
 /* Custom, practice and retry quizzes that were saved half-way */
 function quizCard(S, i) {
-  const id = esc(S.id), kind = /^Mistake/.test(S.testType) ? "Mistake Retry" : /^Topic/.test(S.testType) ? "Topic Practice" : "Custom Quiz";
+  const id = esc(S.id), kind = /^Mistake/.test(S.testType) ? "Mistake Retry" : /^Topic/.test(S.testType) ? "Topic Practice" : S.testType === QUICK_TYPE ? "Quick Quiz" : "Custom Quiz";
   return `<article class="pk"><div class="pk-l"><div class="pk-t"><span class="src src-q">${kind}</span><span class="chip2">${plural(S.questions.length, "Q")}</span>${progPill(S)}</div><h3>${esc(dispTitle(S.packTitle))}</h3><p>${savedLine(S)}</p></div>
     <div class="pk-a"><button class="btn amb main" data-act="resume" data-arg="${id}">Resume</button><button class="btn out sqr" data-act="rename-quiz" data-arg="${id}" aria-label="Edit quiz title" title="Edit title">${svg(ICON.pencil)}</button>${moreMenu("qm-" + i, [["restart-quiz", ICON.retry, "Start Over", "", S.id], ["discard", ICON.trash, "Discard Quiz", "danger", S.id]])}</div></article>`;
 }
@@ -1853,7 +1906,7 @@ function exportHistoryBackup() {
 }
 function restoreBackup(d) {
   if (!d || !Array.isArray(d.attempts) || !d.mistakeVault || typeof d.mistakeVault !== "object") throw new Error("Not a valid backup file.");
-  const next = hydrate(d); delete next.app; delete next.exportedAt; if (!d.prefs) next.prefs = state.prefs;
+  const next = hydrate(d); delete next.app; delete next.exportedAt; if (!d.prefs) next.prefs = state.prefs; else if (!next.prefs.picked) { next.prefs.theme = state.prefs.theme; next.prefs.picked = state.prefs.picked; }
   const saved = asList(d.sessions).map(S => fixSession(S, S && S.id)).filter(Boolean);
   const apply = () => {
     const seen = state.legacySeen; state = next; if (seen) state.legacySeen = seen; addMissingBuiltins(state); dirty = freshDirty(); dirty.all = true; selected.clear(); topicFilter = null; currentRetroAttempt = null;
@@ -1891,14 +1944,14 @@ function askDiscard(id, then) {
     { text: "Cancel" }, { text: then ? "Start Over" : "Discard", cls: "red", fn: () => { discardSession(id); if (then) then(); else { renderDash(); showToast("Saved progress discarded."); } } }]);
 }
 const retakePack = id => askDiscard(id, () => startPack(id));
-function restartQuiz(id) { const S = sessions.get(id); askDiscard(id, () => launchExamSession({ title: S.packTitle, entries: S.questions.map((q, i) => ({ q, marking: S.markings[i] })), durationMinutes: S.totalDurationSec / 60, testType: S.testType })); }
+function restartQuiz(id) { const S = sessions.get(id); askDiscard(id, () => launchExamSession({ title: S.packTitle, entries: S.questions.map((q, i) => ({ q, marking: S.markings[i] })), durationMinutes: S.totalDurationSec / 60, testType: S.testType, subject: S.subject })); }
 function renameQuiz(id) {
   const S = sessions.get(id); if (!S) return;
   openModal("Edit quiz title", `<label class="ff"><span class="fl">Title</span><input class="inp" id="rq-name" data-focus maxlength="200" value="${esc(S.packTitle)}"/></label><p class="form-e" id="modal-e" role="alert"></p>`, [{ text: "Cancel" }, { text: "Save", cls: "pri", form: true, fn: () => { const t = $("rq-name").value.trim(); if (!t) return modalError("Enter a title.", "rq-name"); S.packTitle = t; putSession(S); renderDash(); } }]);
 }
 function launchExamSession(o) {
   const p = o.packId && packById(o.packId), S = {
-    id: o.packId || "quiz-" + Date.now(), packTitle: o.title, packId: o.packId || null, prevStatus: p ? p.status : null, testType: o.testType, totalDurationSec: Math.round(o.durationMinutes * 60), currentIdx: 0, elapsedSec: 0, paused: true,
+    id: o.packId || "quiz-" + Date.now(), packTitle: o.title, packId: o.packId || null, prevStatus: p ? p.status : null, testType: o.testType, ...(o.subject ? { subject: o.subject } : {}), totalDurationSec: Math.round(o.durationMinutes * 60), currentIdx: 0, elapsedSec: 0, paused: true,
     questions: o.entries.map(e => ({ ...e.q })), markings: o.entries.map(e => ({ ...e.marking })), responses: o.entries.map(blankResponse)
   };
   sessions.set(S.id, S); putSession(S); if (setPackStatus(o.packId, "In Progress")) saveState();
@@ -2030,7 +2083,7 @@ function finalizeExam() {
     touch("vault", it.question.id); it.mistakeTag = p.mistakeTag || ""; it.note = p.note || "";
   });
   const same = S.markings.every(m => m.correct === S.markings[0].correct && m.wrong === S.markings[0].wrong);
-  const attempt = { attemptId: "att-" + Date.now(), timestamp: Date.now(), packTitle: S.packTitle, packId: S.packId, total: items.length, ...n, score: Number(score.toFixed(2)), maxScore: Number(max.toFixed(2)), elapsedSec: S.elapsedSec, items, testType: S.testType, marking: same ? S.markings[0] : null };
+  const attempt = { attemptId: "att-" + Date.now(), timestamp: Date.now(), packTitle: S.packTitle, packId: S.packId, total: items.length, ...n, score: Number(score.toFixed(2)), maxScore: Number(max.toFixed(2)), elapsedSec: S.elapsedSec, items, testType: S.testType, ...(S.subject ? { subject: S.subject } : {}), marking: same ? S.markings[0] : null };
   state.attempts.unshift(attempt); touch("attempts", attempt.attemptId);
   // first submission = Done; submitting a test that was already done = Revised
   setPackStatus(S.packId, S.prevStatus === "Done" || S.prevStatus === "Revised" ? "Revised" : "Done");
@@ -2133,7 +2186,7 @@ function flipPill(it) {
 function retroCard(it, i) {
   const q = it.question, m = itemMarking(it), topic = topicOf(q), meta = metaOfQ(q), miss = it.status === "wrong" || it.status === "unanswered";
   const badge = { correct: `<span class="xpl g">${svg(ICON.check)}Correct (${signed(m.correct)})</span>`, wrong: `<span class="xpl c">${svg(ICON.x)}Incorrect (${signed(m.wrong)})</span>`, nokey: `<span class="xpl w">No answer key (not scored)</span>` }[it.status] || `<span class="xpl n">○ Unanswered (0.00)</span>`;
-  return `<article class="xc xqc"><div class="xqh"><div><span class="xqn">${esc(String(q.qNo || i + 1).replace(/^(?:Q\.?\s*)?(?=\d)/i, "Q."))}</span>${badge}${topic ? `<span class="xpl t">${esc(topic)}</span>` : ""}</div><div class="xqm"><span>[${esc(CONF_LABEL[it.confidence] || it.confidence)}]</span><span>${svg(ICON.clock)}${formatSec(it.timeSec)}</span>${flipPill(it)}</div></div>
+  return `<article class="xc xqc"><div class="xqh"><div><span class="xqn">${esc(String(currentRetroAttempt && currentRetroAttempt.testType === QUICK_TYPE ? i + 1 : q.qNo || i + 1).replace(/^(?:Q\.?\s*)?(?=\d)/i, "Q."))}</span>${badge}${topic ? `<span class="xpl t">${esc(topic)}</span>` : ""}</div><div class="xqm"><span>[${esc(CONF_LABEL[it.confidence] || it.confidence)}]</span><span>${svg(ICON.clock)}${formatSec(it.timeSec)}</span>${flipPill(it)}</div></div>
     ${questionHtml(q)}${solvedRow(q, it)}${miss ? logBar(it, i) : ""}${solutionGrid(q)}
     <div class="xcf"><div class="xme">${meta.map(([l, v]) => `<span><b>${esc(l)}:</b> ${linkHtml(v)}</span>`).join("")}</div><div id="ai-${i}">${aiSlotHtml(it, i)}</div></div></article>`;
 }
@@ -3149,8 +3202,9 @@ const resp = () => activeSession.responses[activeSession.currentIdx];
 function setFont(d) { const v = Math.round(Math.max(.85, Math.min(1.45, state.prefs.fs + d)) * 100) / 100; if (v !== state.prefs.fs) setPref("fs", v); }
 const ACT = {
   "sign-in": () => googleSignIn(), "sign-out": () => signOutNow(), "sync-now": () => { if (!cloud || !navigator.onLine) { setSync("offline", cloud ? "You are offline. Your work is safe on this device." : "Google could not be reached. Reload the page to reconnect."); return; } Sync.pull = true; syncNow(); },
+  "quick-subj": pickQuickSubject, "quick-count": c => { quick.count = Number(c); renderQuick(); }, "quick-start": startQuickQuiz,
   home: () => setTab("packs"), nav: setTab, "nav-builder": () => setTab("builder"), subject: goSubject,
-  drawer: () => document.body.classList.toggle("drawer"), rail: () => setPref("rail", !state.prefs.rail), theme: () => setPref("theme", state.prefs.theme === "dark" ? "light" : "dark"),
+  drawer: () => document.body.classList.toggle("drawer"), rail: () => setPref("rail", !state.prefs.rail), theme: () => { state.prefs.picked = true; setPref("theme", state.prefs.theme === "dark" ? "light" : "dark"); },
   "font-up": () => setFont(.1), "font-down": () => setFont(-.1),
   "side-topics": k => { if (expanded.has(k)) expanded.delete(k); else expanded.add(k); renderSide(); const b = document.querySelector("[data-act=side-topics]"); if (b) b.focus(); },
   "side-topic": k => { topicFilter = topicFilter === k ? null : k; document.body.classList.remove("drawer"); renderSide(); renderTopics(); renderPacks(); },
@@ -3384,7 +3438,7 @@ function onUser(u) {
 /* Saves the running exam, forgets everything in memory and starts clean */
 async function leave(toGate) {
   if (Auth.leaving) return; Auth.leaving = true; if (activeSession) { suspendSession(); await lastLive; } clearTimeout(Sync.timer); document.querySelectorAll("dialog[open]").forEach(d => d.close()); $("app-shell").classList.add("fade"); await nap(240);
-  $("app-shell").classList.add("hidden"); if (toGate) { tabStore.set("mp_gate", "1"); store.del("mp_theme"); } detach(); currentRetroAttempt = null; WS = { uid: null, user: null }; ["side", "packs", "s-packs", "hello", "perf", "weak", "vlist", "history", "retro-list", "exam-q", "me-slot"].forEach(id => { $(id).innerHTML = ""; }); location.reload();
+  $("app-shell").classList.add("hidden"); if (toGate) { tabStore.set("mp_gate", "1"); store.del("mp_mode"); } detach(); currentRetroAttempt = null; WS = { uid: null, user: null }; ["side", "packs", "s-packs", "quick", "hello", "perf", "weak", "vlist", "history", "retro-list", "exam-q", "me-slot"].forEach(id => { $(id).innerHTML = ""; }); location.reload();
 }
 async function signOutNow(sure) {
   if (uploadBusy) { showToast("Wait until the PDF is finished, then sign out."); return; } closePops();
@@ -3407,7 +3461,7 @@ function authUnavailable() {
   if (s && s.mode === "user" && s.uid) { const { mode, ...u } = s; openApp(u); } else showGate();
 }
 (function start() {
-  const line = ["Welcome to Free Master Prelims Quiz App by Chandu", "100% Free UPSC Prelims & CSAT Engine", "Auto-Detects ForumIAS & Sarrthi IAS PDFs", "Private Cloud Sync & Mistake Vault"], one = `<div class="tick-m"><b></b>${line.map(esc).join("<i></i>")}</div>`, tr = $("tick-track"); tr.innerHTML = `<div class="tick-g">${one.repeat(4)}</div>`.repeat(2);
+  const line = ["Welcome to Free Master Prelims Quiz App by Chandu", "100% Free UPSC Prelims & CSAT Engine", "Private Cloud Sync & Mistake Vault"], one = `<div class="tick-m"><b></b>${line.map(esc).join("<i></i>")}</div>`, tr = $("tick-track"); tr.innerHTML = `<div class="tick-g">${one.repeat(4)}</div>`.repeat(2);
   // hovering slows the ticker to a stop and lets it pick up speed again, instead of freezing it
   let rate = 1, goal = 1, raf = 0; const ease = () => { const a = tr.getAnimations()[0]; rate += (goal - rate) * .12; if (Math.abs(goal - rate) < .01) rate = goal; if (a) a.updatePlaybackRate(rate); raf = rate === goal ? 0 : requestAnimationFrame(ease); }, go = g => { goal = g; if (!raf) raf = requestAnimationFrame(ease); };
   $("ticker").addEventListener("mouseenter", () => go(0)); $("ticker").addEventListener("mouseleave", () => go(1));
