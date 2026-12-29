@@ -125,7 +125,7 @@
   /* ---------- Dashboard ---------- */
   .hello { display: grid; grid-template-columns: minmax(230px, 31fr) minmax(0, 67fr); gap: 20px; align-items: center; margin-bottom: 24px; } .hello p { font-size: 13px; color: var(--muted); margin-top: 5px; } .hello h1 { font-size: 23px; }
   .qas { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-  .qa { display: flex; align-items: center; gap: 13px; min-height: 82px; padding: 13px 14px 12px; text-align: left; background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--q); border-radius: 12px; box-shadow: var(--sh); transition: transform .15s, box-shadow .15s; } .qa:hover { transform: translateY(-2px); box-shadow: var(--sh-2); } .qa b { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; } .qa small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
+  .qa { display: flex; align-items: center; gap: 13px; min-height: 82px; padding: 13px 14px 12px; text-align: left; background: color-mix(in srgb, var(--q) 6%, var(--card)); border: 1px solid color-mix(in srgb, var(--q) 25%, var(--line)); border-top: 3px solid var(--q); border-radius: 12px; box-shadow: var(--sh); transition: transform .15s, box-shadow .15s; } .qa:hover { transform: translateY(-2px); box-shadow: var(--sh-2); } .qa b { display: block; font-size: 14px; font-weight: 600; line-height: 1.35; } .qa small { display: block; font-size: 12.5px; line-height: 1.4; color: var(--muted); margin-top: 2px; }
   .qa-i { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; flex: none; color: var(--q); background: color-mix(in srgb, var(--q) 13%, var(--card)); } .qa-i svg.i { width: 20px; height: 20px; } .qa.g { --q: #10b981; } .qa.b { --q: #2563eb; } .qa.r { --q: #ef4444; } [data-theme=dark] .qa.b { --q: #5b8ef5; }
   .cols { display: grid; grid-template-columns: minmax(0, 66fr) minmax(0, 34fr); gap: 20px; align-items: start; } .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .lib { min-width: 0; } .lib-h { border-radius: 12px 12px 0 0; padding: 18px 20px 14px; } .lib-h h2 { margin-bottom: 12px; }
@@ -354,6 +354,24 @@
   .qz-go { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-left: auto; } .qz-m { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; } .qz-m svg.i { width: 15px; height: 15px; }
   .qz-b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 18px; border-radius: 10px; background: #2563eb; color: #fff; font-size: 13.5px; font-weight: 700; line-height: 20px; white-space: nowrap; transition: background .15s; } .qz-b:hover:not(:disabled) { background: #1d4ed8; } .qz-b:disabled { opacity: 1; background: var(--soft-2); color: var(--muted); } .qz-b svg.i { width: 16px; height: 16px; stroke-width: 2; }
   @media (max-width: 640px) { .qz { padding: 16px; } .qz-n { gap: 4px; } .qz-n > span { margin-right: 2px; } .qz-n small { margin-left: 2px; } .qz-n button { min-width: 33px; padding: 0 6px; } .qz-go { width: 100%; justify-content: space-between; } .qz-b { flex: 1 1 auto; } }
+
+  /* ---------- Daily revision, flashcards, upload choice ---------- */
+  .vbadge.am { background: #fef3c7; color: #92400e; } .nav#nav-cards > svg.i { fill: #fbbf24; color: #fbbf24; }
+  .due-p { display: inline-block; font-size: 11.5px; font-weight: 600; line-height: 1.5; color: var(--g-tx); background: var(--e-bg); border-radius: 99px; padding: 1px 9px; white-space: nowrap; }
+  .dr { border-radius: 14px; border-top: 3px solid #10b981; padding: 16px 18px; } .dr-h, .dr-a, .dr-d { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; } .dr-h { flex-wrap: wrap; } .dr-h .due-p { font-size: 12px; padding: 3px 11px; } .dr-h .due-p.none { background: var(--soft-2); color: var(--muted); } .dr-s { font-size: 12px; color: var(--muted); margin: 8px 0 7px; }
+  .dr-g { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .dr-g button { min-width: 0; height: 25px; border-radius: 7px; background: var(--soft-2); color: var(--body); font-size: 11.5px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; } .dr-g button:hover { box-shadow: 0 0 0 2px var(--line-2); } .dr-g .g { background: #10b981; color: #fff; } .dr-g .a { background: #f59e0b; color: #fff; }
+  .dr-a { margin-top: 12px; font-size: 12.5px; color: var(--muted); } .btn.em { background: #10b981; color: #fff; } .btn.em:hover:not(:disabled) { background: #059669; } .btn.em:disabled { background: var(--soft-2); color: var(--muted); opacity: 1; }
+  .dr-d { border-top: 1px solid var(--soft-2); margin-top: 14px; padding-top: 14px; } .dr-d > span { width: 32px; height: 32px; border-radius: 9px; background: var(--w-bg); display: grid; place-items: center; flex: none; } .dr-d > span svg.i { width: 17px; height: 17px; fill: #f59e0b; color: #f59e0b; } .dr-d > div { flex: 1; min-width: 0; } .dr-d b { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; } .dr-d small { display: block; font-size: 11.5px; color: var(--muted); } .btn.ao { border-color: #f59e0b; color: #b45309; background: var(--card); } .btn.ao:hover:not(:disabled) { background: var(--w2-bg); } [data-theme=dark] .btn.ao { color: #fbbf24; } .dr .btn.sm { padding: 0 11px; }
+  .vh.sp { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; } .fpills.vs { flex: 1 1 100%; } .vduep { height: 34px; padding: 0 14px; border-radius: 99px; border: 1px solid #10b981; color: var(--g-tx); background: var(--e2-bg); font-size: 13px; font-weight: 600; white-space: nowrap; } .vduep.on { background: #10b981; color: #fff; }
+  .vtop { display: flex; align-items: flex-start; gap: 8px; } .vtop .vhead { flex: 1; min-width: 0; } .vtop .starb { margin-top: 7px; }
+  .starb { display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--card); color: var(--n-tx); font-size: 12.5px; font-weight: 600; white-space: nowrap; flex: none; } .starb:hover { border-color: #f59e0b; } .starb.on { background: var(--w-bg); border-color: #f59e0b; color: var(--w-tx); }
+  .fcw { max-width: 940px; margin: 0 auto; } .fcw .xqc { margin: 0; outline: 0; } .fc-n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; } .fc-in { animation: fc-flip .3s ease-out; } @keyframes fc-flip { from { transform: perspective(1400px) rotateY(80deg); opacity: .25; } to { transform: none; opacity: 1; } }
+  .fc-f { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 9px; margin: 20px -28px -24px; padding: 14px 28px; background: var(--card); border-top: 1px solid var(--line); border-radius: 0 0 16px 16px; } .fc-f > div { display: flex; gap: 9px; flex-wrap: wrap; } .fc-note { margin-top: 16px; } .fc-note .vnote { width: 100%; margin: 0; height: 38px; border-color: var(--line); background: var(--soft); } .fc-q { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; } .fc-q summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--n-tx); } .fc-q[open] summary { margin-bottom: 12px; } .fc-end { text-align: center; padding: 46px 24px; } .fc-end p { color: var(--muted); margin: 6px 0 18px; } .fc-end .row { justify-content: center; }
+  .fl-b { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; margin-bottom: 16px; } #dlist { padding: 6px 20px; }
+  .uc { text-align: center; padding-top: 6px; } .uc-i { width: 58px; height: 58px; border-radius: 50%; background: var(--e-bg); color: #10b981; display: grid; place-items: center; margin: 0 auto 13px; } .uc-i svg.i { width: 30px; height: 30px; stroke-width: 2.4; } .uc h4 { font-size: 20px; font-weight: 700; letter-spacing: -.3px; } .uc-p { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 14px 0; } .uc-p .xpl { white-space: normal; overflow-wrap: anywhere; } .uc > p { font-size: 13.5px; color: var(--muted); max-width: 540px; margin: 0 auto; }
+  .uc-b { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; } .uc-d { border: 1px solid var(--line); border-radius: 11px; margin-top: 18px; padding: 11px 14px; } .uc-d summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--g-tx); } .uc-d summary[data-w] { color: var(--a-tx); } .uc-d .qc-l { margin-top: 10px; }
+  @media (max-width: 640px) { .fc-f { margin: 16px -16px -18px; padding: 12px 14px; } .fc-f .xb { padding: 0 8px; font-size: 13px; flex: 1 1 0; justify-content: center; white-space: nowrap; } .fc-f > div, .fc-f > .bl2 { order: -1; flex: 1 1 100%; } .fc-f > div { flex-wrap: nowrap; } .vtop { flex-wrap: wrap; } .vtop .vhead { flex: 1 1 100%; } .vtop .starb { margin: 0 0 8px 6px; } .fl-b > * { max-width: 100%; } }
+  @media (max-width: 420px) { .uc-b { grid-template-columns: 1fr; } .uc-b .pri { order: -1; } .dr-g { gap: 4px; } .dr-g button { font-size: 10.5px; } }
 </style>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
@@ -415,12 +433,13 @@
 
     <main class="main"><div class="main-in">
       <div id="tab-packs"><div class="hello" id="hello"></div>
-        <div class="cols"><div class="col"><section class="card qz" id="quick" aria-label="Quick Subject Quiz"></section><section class="lib" id="packs" aria-label="Your Test Library"></section></div><div class="col"><section class="card" id="perf"></section><section class="card" id="weak"></section></div></div></div>
+        <div class="cols"><div class="col"><section class="card qz" id="quick" aria-label="Quick Subject Quiz"></section><section class="lib" id="packs" aria-label="Your Test Library"></section></div><div class="col"><section class="card" id="perf"></section><section class="card dr hidden" id="daily" aria-label="Daily revision and flashcards"></section><section class="card" id="weak"></section></div></div></div>
       <div id="tab-subject" class="hidden"><div id="hero"></div><section class="card" id="topics"></section><section class="lib" id="s-packs"></section></div>
       <div id="tab-builder" class="hidden"></div>
-      <div id="tab-vault" class="hidden"><div class="vh"><h1>Mistake Vault</h1><p id="va-count"></p></div>
-        <div class="card filter"><div class="row"><select class="sel" id="v-subj" aria-label="Filter by subject"></select><select class="sel" id="vt" aria-label="Filter by mistake type"></select><select class="sel" id="v-status" aria-label="Filter by status"></select><input class="sel" id="vq" type="search" placeholder="Search your mistakes" aria-label="Search your mistakes"/></div><button class="btn red" id="retry-shown" data-act="retry-shown"></button></div>
+      <div id="tab-vault" class="hidden"><div class="vh sp"><div><h1>Mistake Vault</h1><p id="va-count"></p></div><button class="btn em" id="revise-due" data-act="revise-due"></button></div>
+        <div class="card filter"><div class="row"><select class="sel" id="v-subj" aria-label="Filter by subject"></select><select class="sel" id="vt" aria-label="Filter by mistake type"></select><select class="sel" id="v-status" aria-label="Filter by status"></select><button class="vduep" id="v-due" data-act="vault-stage" data-arg="due"></button><input class="sel" id="vq" type="search" placeholder="Search your mistakes" aria-label="Search your mistakes"/></div><button class="btn red" id="retry-shown" data-act="retry-shown"></button><div class="fpills vs" id="v-stage" role="group" aria-label="Filter by revision stage"></div></div>
         <section class="card" id="vlist"></section></div>
+      <div id="tab-cards" class="hidden"></div>
       <div id="tab-analytics" class="hidden"><div class="vh"><h1>Analytics</h1><p>Accuracy, calibration and every attempt so far</p></div>
         <div class="an"><section class="card" id="va-subj"></section><section class="card" id="va-cert"></section><section class="card" id="va-types"></section><section class="card wide" id="history"></section><section class="card wide" id="va-topics"></section></div></div>
     </div></main>
@@ -480,7 +499,7 @@
       <label><span class="fl">Test Type</span><select class="inp" id="pdf-type"></select></label>
       <label><span class="fl">Subject</span><select class="inp" id="pdf-subject"></select></label>
       <label><span class="fl">Topic / Sub-section</span><input class="inp" id="pdf-topic" type="text" list="dl-topics" maxlength="80" autocomplete="off"/><datalist id="dl-topics"></datalist></label>
-      <div class="tgs"><label class="tg"><input type="checkbox" id="pdf-ca" />Current Affairs</label><label class="tg" title="Stops before the Hindi pages of a bilingual PDF"><input type="checkbox" id="pdf-english-only" checked />English only (skip Hindi pages)</label><label class="tg"><input type="checkbox" id="pdf-figures" checked />Preserve Diagrams/Figures</label><label class="tg"><input type="checkbox" id="pdf-auto-start" checked />Open Exam Mode after build</label></div>
+      <div class="tgs"><label class="tg"><input type="checkbox" id="pdf-ca" />Current Affairs</label><label class="tg" title="Stops before the Hindi pages of a bilingual PDF"><input type="checkbox" id="pdf-english-only" checked />English only (skip Hindi pages)</label><label class="tg"><input type="checkbox" id="pdf-figures" checked />Preserve Diagrams/Figures</label></div>
     </div>
     <div class="pprog hidden" id="pdf-pp"><div class="prog-b" id="pdf-prog" role="progressbar" aria-label="Extraction progress" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="pdf-pct"></span></div>
     <div class="up-f"><div class="pdf-status" id="pdf-status" role="status"></div><button class="btn aib hidden" id="pdf-ai" data-act="ai-parse">Retry with Free AI Parser</button><button class="btn out hidden" id="ai-stop" data-act="ai-stop">Stop</button><button class="btn pri" id="pdf-build-btn" data-act="build-pdf" disabled>Build Quiz and Save</button></div>
@@ -554,6 +573,7 @@ const DEFAULT_SUBJECTS = [
 ];
 
 const ICON = {
+  star: '<path d="m12 3.200 2.700 5.700 6.200.8-4.600 4.300 1.200 6.200-5.500-3.100-5.500 3.100 1.200-6.200-4.600-4.300 6.200-.8z"/>',
   eyeOff: '<path d="M10 6.200A9.800 9.800 0 0 1 12 6c5 0 8.300 4 9.300 6a14.500 14.500 0 0 1-2.600 3.400M6.500 7.700A14.700 14.700 0 0 0 2.700 12c1 2 4.300 6 9.300 6a9.600 9.600 0 0 0 4.500-1.100M10 10a2.900 2.900 0 0 0 4 4.100M4 4l16 16"/>', arrL: '<path d="M19 12H5m6-6-6 6 6 6"/>', arrR: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   trend: '<path d="m3.500 16.500 6-6 4 4 7-7.500M15 7h5.500v5.500"/>', fall: '<path d="m3.500 7.500 6 6 4-4 7 7.500M15 17h5.500v-5.500"/>', info: '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.01"/>', swap: '<path d="M4 8.500h15m-4-4 4 4-4 4M20 15.500H5m4-4-4 4 4 4"/>',
   brain: '<path d="M12 5.500A3 3 0 0 0 6.300 6.700 3.300 3.300 0 0 0 4 12.300 3.500 3.500 0 0 0 7 18.200 2.700 2.700 0 0 0 12 18.500zM12 5.500a3 3 0 0 1 5.700 1.200 3.300 3.300 0 0 1 2.300 5.600 3.500 3.500 0 0 1-3 5.900 2.700 2.700 0 0 1-5 .3M8.500 10.500c1.200 0 2 .6 2.200 1.700M15.500 10.500c-1.200 0-2 .6-2.200 1.700"/>',
@@ -620,6 +640,79 @@ function addMissingBuiltins(s) {
   BUILTIN_PACKS.slice().reverse().forEach(bp => {
     if (!removed.includes(bp.packId) && !s.packs.some(p => p.packId === bp.packId)) { const p = clone(bp); p.status = "Not Started"; s.packs.unshift(p); touch("packs", p.packId); }
   });
+}
+/* ==================== SPACED REPETITION: 1-2-4-7-14-21 ====================
+   Every mistake has a stage and the local calendar day it is next due. A right answer moves it one stage on, a wrong or skipped one sends it back to D1.
+   Mistakes saved before this existed have none of these fields. The defaults are applied when they are read and never written back on their own:
+   a write would look like a fresh change and could overwrite newer progress from another device. */
+const SRS_STAGES = [1, 2, 4, 7, 14, 21], MASTERED = "mastered";
+/* Local calendar day as "YYYY-MM-DD". Not toISOString(), which is the UTC day and is still yesterday before 5:30 am in India. */
+function getLocalDateStr(offsetDays = 0) {
+  const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + offsetDays);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+const isDay = t => typeof t === "string" && /^\d{4}-\d{2}-\d{2}$/.test(t), dayNo = t => { const [y, m, d] = t.split("-").map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+function srsOf(v) {
+  const last = isDay(v.lastReviewedDate) ? v.lastReviewedDate : null, streak = Math.max(0, Math.floor(Number(v.srsStreak)) || 0);
+  if (v.srsStage === MASTERED) return { stage: MASTERED, next: null, last, streak };
+  return { stage: SRS_STAGES.includes(Number(v.srsStage)) ? Number(v.srsStage) : 1, next: isDay(v.nextReviewDate) ? v.nextReviewDate : getLocalDateStr(0), last, streak };
+}
+const isMastered = v => v.srsStage === MASTERED, isDue = v => { const s = srsOf(v); return s.next !== null && s.next <= getLocalDateStr(0); };
+const srsMiss = () => ({ srsStage: 1, nextReviewDate: getLocalDateStr(1), lastReviewedDate: getLocalDateStr(0), srsStreak: 0 });
+function srsRight(v) {
+  const s = srsOf(v), to = s.stage === MASTERED ? MASTERED : SRS_STAGES[SRS_STAGES.indexOf(s.stage) + 1] || MASTERED;
+  return Object.assign(v, { srsStage: to, nextReviewDate: to === MASTERED ? null : getLocalDateStr(to), lastReviewedDate: getLocalDateStr(0), srsStreak: s.streak + 1 });
+}
+/* Mastered questions stay in the vault for reference but are no longer pending anywhere */
+const pendingMistakes = () => Object.entries(state.mistakeVault).filter(([, v]) => !isMastered(v)), dueMistakes = () => pendingMistakes().filter(([, v]) => isDue(v));
+function stagePills(v) {
+  const s = srsOf(v); if (s.stage === MASTERED) return `<span class="tag t-green">Mastered</span>`;
+  const n = dayNo(s.next) - dayNo(getLocalDateStr(0));
+  return `<span class="tag t-slate" title="Revision stage: ${s.stage} day${s.stage > 1 ? "s" : ""}">D${s.stage}</span>${n < 0 ? `<span class="tag t-red" title="Was due ${plural(-n, "day")} ago">Overdue</span>` : n ? `<span class="tag t-slate">Due in ${n}d</span>` : `<span class="tag t-green">Due Today</span>`}`;
+}
+
+/* ==================== FLASHCARDS: DATA ==================== */
+const isLuckyCard = c => c.sourceType !== "starred", isStarCard = c => c.sourceType !== "lucky-right";
+const luckyAnswer = it => it.status === "correct" && (it.confidence === "50-50" || it.confidence === "Guess");
+/* The same question always gives the same id, on every device. Pictures are counted, not measured, because the cloud may hold a smaller copy. */
+function cardKey(q) {
+  let k = contentKey(q); const n = (q.questionImages || []).length;
+  if (n) k = k.replace(/\|i[\d,]*$/, "") + "|i" + n + "|" + alnum(flatText(q.explanation)).slice(0, 300);
+  return "fc-" + hash(k);
+}
+function cardById(id) { const m = cache.cards || (cache.cards = new Map(state.flashcards.map(c => [c.id, c]))); return m.get(id); }
+function fixCard(c) {
+  fixQuestion(c.question); if (typeof c.id !== "string" || !c.id) c.id = cardKey(c.question);
+  if (!["lucky-right", "starred", "both"].includes(c.sourceType)) c.sourceType = "starred";
+  if (typeof c.note !== "string") c.note = ""; if (typeof c.packTitle !== "string") c.packTitle = "";
+  c.createdAt = num(c.createdAt) || 0; c.lastReviewedAt = num(c.lastReviewedAt); c.reviewCount = num(c.reviewCount) || 0; return c;
+}
+function readCards(list) { const m = new Map(); asList(list).forEach(c => { if (c && c.question && typeof c.question === "object" && !m.has(fixCard(c).id)) m.set(c.id, c); }); return [...m.values()].sort((a, b) => b.createdAt - a.createdAt); }
+/* Adds a question to the deck, or notes the second reason when it is already there */
+function putCard(q, kind, packTitle, note) {
+  const id = cardKey(q), c = cardById(id);
+  if (c) { if (c.sourceType === kind || c.sourceType === "both") return; c.sourceType = "both"; if (note && !c.note) c.note = note; }
+  else { const k = classify(q), p = state.packs.find(x => x.questions.some(y => y.id === q.id)); state.flashcards.unshift({ id, sourceType: kind, subject: k.subject, topic: k.topic, packTitle: p ? p.title : packTitle || "", question: clone(q), note: note || "", createdAt: Date.now(), lastReviewedAt: null, reviewCount: 0 }); }
+  touch("cards", id); cache.cards = null;
+}
+function removeCard(id) { state.flashcards = state.flashcards.filter(c => c.id !== id); touch("cards", id); cache.cards = null; }
+/* A card that carries your own note is only removed after asking */
+function dropCard(id, then) {
+  const c = cardById(id), go = () => { removeCard(id); saveState(); then(); }; if (!c) return;
+  if (c.note.trim()) openModal("Remove this flashcard?", `Your note on it is deleted too: <b>${esc(c.note)}</b>`, [{ text: "Cancel" }, { text: "Remove Card", cls: "red", fn: go }]); else go();
+}
+const starBtn = (q, arg) => { const id = cardKey(q), c = cardById(id), on = !!c && isStarCard(c); return `<button class="starb ${on ? "on" : ""}" data-act="star" data-arg="${esc(arg)}" data-card="${id}" aria-pressed="${on}" title="${on ? "Remove the star" : "Add this question to your Flashcards"}">${on ? "★ Starred" : "☆ Star"}</button>`; };
+function paintStars(id) {
+  const c = cardById(id), on = !!c && isStarCard(c);
+  document.querySelectorAll(`[data-card="${id}"]`).forEach(b => { b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.textContent = on ? "★ Starred" : "☆ Star"; b.title = on ? "Remove the star" : "Add this question to your Flashcards"; });
+  if (currentView === "dash") renderSide();
+}
+function toggleStar(arg) {
+  const at = arg.slice(2), retro = arg[0] === "r", it = retro ? currentRetroAttempt.items[at] : state.mistakeVault[at]; if (!it) return;
+  const q = it.question, id = cardKey(q), c = cardById(id);
+  if (c && c.sourceType === "starred") { dropCard(id, () => { paintStars(id); showToast("Removed from Flashcards."); }); return; }
+  const off = c && c.sourceType === "both"; if (off) { c.sourceType = "lucky-right"; touch("cards", id); } else putCard(q, "starred", retro ? currentRetroAttempt.packTitle : it.packTitle, it.note);
+  saveState().then(ok => ok && showToast(off ? "Star removed. It stays in the deck as Lucky-Right." : "Saved to Flashcards.")); paintStars(id);
 }
 /* ---------- Records from older versions: every field the screens rely on is filled in, nothing is removed ---------- */
 const num = (...v) => { for (const x of v) if (x !== null && x !== undefined && x !== "" && isFinite(x)) return Number(x); return null; };
@@ -690,6 +783,7 @@ function hydrate(d) {
   const pf = d.prefs && typeof d.prefs === "object" ? d.prefs : {};
   s.prefs = { theme: pf.picked && pf.theme === "light" ? "light" : "dark", picked: !!pf.picked, // dark unless you chose light yourself
     fs: Math.max(.85, Math.min(1.45, Number(pf.fs) || 1)), rail: !!pf.rail };
+  s.flashcards = readCards(d.flashcards);
   delete s.sessions; s.schema = 3; hydrate.repaired = repaired; return s;
 }
 /* Adds everything from `b` that `a` does not have; `b` wins on the same record only when it is newer */
@@ -699,6 +793,7 @@ function mergeStates(a, b) {
   b.attempts.forEach(t => { const i = a.attempts.findIndex(x => x.attemptId === t.attemptId); if (i < 0) a.attempts.push(t); else if (newer) a.attempts[i] = t; });
   a.attempts.sort((x, y) => (y.timestamp || 0) - (x.timestamp || 0));
   Object.entries(b.mistakeVault).forEach(([id, v]) => { if (!a.mistakeVault[id] || newer) a.mistakeVault[id] = v; });
+  b.flashcards.forEach(c => { const i = a.flashcards.findIndex(x => x.id === c.id); if (i < 0) { a.flashcards.push(c); return; } const o = a.flashcards[i], w = newer ? c : o; w.note = w.note || (newer ? o : c).note; if (o.sourceType !== c.sourceType) w.sourceType = "both"; a.flashcards[i] = w; }); a.flashcards.sort((x, y) => y.createdAt - x.createdAt);
   b.customSubjects.forEach(c => { if (!a.customSubjects.some(x => x.key === c.key)) a.customSubjects.push(c); });
   Object.entries(b.customTopics).forEach(([k, l]) => { const m = a.customTopics[k] = a.customTopics[k] || []; l.forEach(t => { if (!m.some(x => x.name.toLowerCase() === t.name.toLowerCase())) m.push(t); }); });
   Object.assign(a.doneTopics, b.doneTopics); Object.assign(a.doneSubjects, b.doneSubjects);
@@ -734,6 +829,7 @@ const DB = {
     return new Promise((res, rej) => {
       const t = DB.db.transaction(stores, mode), out = fn(n => t.objectStore(n));
       t.oncomplete = () => res(out); t.onabort = t.onerror = () => rej(t.error || new Error("Storage transaction failed"));
+      if (mode === "readwrite" && t.commit) t.commit(); // written even when the page is closed right after the click
     });
   },
   async readAll() {
@@ -741,14 +837,15 @@ const DB = {
     const meta = Object.fromEntries(o.meta.result.map(m => [m.key, m.v]));
     if (!meta.state) return { state: null, meta };
     const { packOrder = [], ...rest } = meta.state, pos = new Map(packOrder.map((id, i) => [id, i])), at = p => pos.has(p.packId) ? pos.get(p.packId) : -1;
-    return { meta, state: { ...rest, packs: o.packs.result.sort((a, b) => at(a) - at(b)), attempts: o.attempts.result.sort((a, b) => b.timestamp - a.timestamp), mistakeVault: Object.fromEntries(o.vault.result.map(r => [r.id, r.v])) } };
+    return { meta, state: { ...rest, packs: o.packs.result.sort((a, b) => at(a) - at(b)), attempts: o.attempts.result.sort((a, b) => b.timestamp - a.timestamp), mistakeVault: Object.fromEntries(o.vault.result.map(r => [r.id, r.v])), flashcards: Object.keys(meta).filter(k => k.startsWith("fc:")).map(k => meta[k]) } };
   },
   putMeta: list => DB.tx(["meta"], "readwrite", s => list.forEach(([key, v]) => { if (v === undefined) s("meta").delete(key); else s("meta").put({ key, v }); })).then(() => true, () => false)
 };
-let dirty = { packs: new Set(), attempts: new Set(), vault: new Set(), all: false }, sizes = new Map();
-const freshDirty = () => ({ packs: new Set(), attempts: new Set(), vault: new Set(), all: false });
+const PARTS = ["packs", "attempts", "vault", "cards"]; // what is saved record by record; a flashcard is the meta record "fc:" + id
+let dirty = { packs: new Set(), attempts: new Set(), vault: new Set(), cards: new Set(), all: false }, sizes = new Map();
+const freshDirty = () => ({ packs: new Set(), attempts: new Set(), vault: new Set(), cards: new Set(), all: false });
 function touch(store, id) { dirty[store].add(id); sizes.delete(store + id); }
-const metaOf = s => { const { packs, attempts, mistakeVault, ...rest } = s; return { ...rest, packOrder: packs.map(p => p.packId) }; };
+const metaOf = s => { const { packs, attempts, mistakeVault, flashcards, ...rest } = s; return { ...rest, packOrder: packs.map(p => p.packId) }; };
 function writeDirty(d) {
   const find = { packs: new Map(state.packs.map(p => [p.packId, p])), attempts: new Map(state.attempts.map(a => [a.attemptId, a])), vault: new Map(Object.entries(state.mistakeVault).map(([id, v]) => [id, { id, v }])) };
   const go = s => {
@@ -756,6 +853,8 @@ function writeDirty(d) {
       const st = s(n); if (d.all) { st.clear(); find[n].forEach(r => st.put(r)); return; }
       d[n].forEach(id => { if (find[n].has(id)) st.put(find[n].get(id)); else st.delete(id); });
     });
+    const byId = new Map(state.flashcards.map(c => [c.id, c])), m = s("meta"), put = c => m.put({ key: "fc:" + c.id, v: c });
+    if (d.all) { m.delete(IDBKeyRange.bound("fc:", "fc:\uffff")); byId.forEach(put); } else d.cards.forEach(id => { if (byId.has(id)) put(byId.get(id)); else m.delete("fc:" + id); });
     s("meta").put({ key: "state", v: metaOf(state) }); if (WS.uid) s("meta").put({ key: "sync", v: shadow });
   };
   return DB.db ? DB.run(STORES, "readwrite", go) : DB.tx(STORES, "readwrite", go);
@@ -770,7 +869,7 @@ function saveState(fromCloud) {
   const d = dirty; dirty = freshDirty(); if (d.all) sizes.clear();
   let p; try { p = writeDirty(d); } catch (e) { p = Promise.reject(e); }
   return p.then(() => { renderStorage(); if (channel) channel.postMessage("changed"); return true; }, e => {
-    ["packs", "attempts", "vault"].forEach(n => d[n].forEach(id => dirty[n].add(id))); dirty.all = dirty.all || d.all; // retried with the next save
+    PARTS.forEach(n => d[n].forEach(id => dirty[n].add(id))); dirty.all = dirty.all || d.all; // retried with the next save
     showToast(e && e.name === "QuotaExceededError" ? "Your disk or browser storage is full: this change is NOT saved. Export a backup, then free some space." : "This change could not be saved (" + ((e && e.message) || "storage error") + "). Export a backup now.", true);
     return false;
   });
@@ -835,7 +934,7 @@ const canon = v => Array.isArray(v) ? "[" + v.map(x => x === undefined ? "null" 
 async function verifyStored() {
   const r = (await DB.readAll()).state, same = (a, b) => canon(a) === canon(b);
   return !!r && r.packs.length === state.packs.length && r.attempts.length === state.attempts.length && Object.keys(r.mistakeVault).length === Object.keys(state.mistakeVault).length &&
-    state.packs.every((p, i) => same(p, r.packs[i])) && state.attempts.every(a => same(a, r.attempts.find(x => x.attemptId === a.attemptId))) && same(state.mistakeVault, r.mistakeVault);
+    state.packs.every((p, i) => same(p, r.packs[i])) && state.attempts.every(a => same(a, r.attempts.find(x => x.attemptId === a.attemptId))) && same(state.mistakeVault, r.mistakeVault) && r.flashcards.length === state.flashcards.length && state.flashcards.every(c => same(c, r.flashcards.find(x => x.id === c.id)));
 }
 async function loadEverything() {
   let note = null;
@@ -894,7 +993,7 @@ const builtinFp = id => { if (!builtinFps) builtinFps = new Map(hydrate({ packs:
 /* Attempts, vault questions and exams without the question texts: { $q: hash } points at the shared copy */
 function slim(kind, v) {
   const qs = [], Q = q => { const j = JSON.stringify(mapPics(q, noPic)), h = hash(j); qStore.set(h, j); qs.push(h); return { $q: h }; };
-  const o = kind === "a" ? { ...v, items: v.items.map(it => ({ ...it, question: Q(it.question) })) } : kind === "v" ? { ...v, question: Q(v.question) } : { ...baseOf(v), responses: v.responses, currentIdx: v.currentIdx, elapsedSec: v.elapsedSec, questions: v.questions.map(Q) };
+  const o = kind === "a" ? { ...v, items: v.items.map(it => ({ ...it, question: Q(it.question) })) } : kind === "v" || kind === "f" ? { ...v, question: Q(v.question) } : { ...baseOf(v), responses: v.responses, currentIdx: v.currentIdx, elapsedSec: v.elapsedSec, questions: v.questions.map(Q) };
   const json = JSON.stringify(o); return { json, qs, fp: hash(json) };
 }
 const attemptById = id => state.attempts.find(a => a.attemptId === id);
@@ -912,11 +1011,12 @@ function track(d, first) {
   const mark = (k, fp) => { seen.add(k); const o = U[k]; if (o ? o[0] === fp : !fp) return; U[k] = [fp, o ? Math.max(now, o[1] + 1) : first || now]; };
   const pack = p => { const k = "p:" + p.packId, fp = packFp(p); if (U[k] || fp !== builtinFp(p.packId)) mark(k, fp); mark("st:" + p.packId, !p.status || p.status === "Not Started" ? 0 : p.status); };
   const rec = (k, kind, v) => { const e = slim(kind, v); encCache.set(k, e); mark(k, e.fp); };
-  if (d.all) { state.packs.forEach(pack); state.attempts.forEach(a => rec("a:" + a.attemptId, "a", a)); Object.entries(state.mistakeVault).forEach(([id, v]) => rec("v:" + id, "v", v)); }
+  if (d.all) { state.packs.forEach(pack); state.attempts.forEach(a => rec("a:" + a.attemptId, "a", a)); Object.entries(state.mistakeVault).forEach(([id, v]) => rec("v:" + id, "v", v)); state.flashcards.forEach(c => rec("f:" + c.id, "f", c)); }
   else {
     d.packs.forEach(id => { const p = packById(id); if (p) pack(p); else { mark("p:" + id, 0); mark("st:" + id, 0); } });
     d.attempts.forEach(id => { const a = attemptById(id); if (a) rec("a:" + id, "a", a); else mark("a:" + id, 0); });
     d.vault.forEach(id => { const v = state.mistakeVault[id]; if (v) rec("v:" + id, "v", v); else mark("v:" + id, 0); });
+    if (d.cards.size) { const by = new Map(state.flashcards.map(c => [c.id, c])); d.cards.forEach(id => { if (by.has(id)) rec("f:" + id, "f", by.get(id)); else mark("f:" + id, 0); }); }
   }
   smallUnits().forEach((v, k) => mark(k, hash(JSON.stringify(v))));
   Object.keys(U).forEach(k => { if (U[k][0] && !seen.has(k) && (d.all ? !k.startsWith("s:") : /^(?:cs|ct|dt|ds|db|pf):/.test(k))) mark(k, 0); });
@@ -929,6 +1029,7 @@ function trackAll() {
 }
 const storeShadow = () => { if (DB.mode === "idb") DB.putMeta([["sync", shadow]]); else store.set(own("mp_sync"), shadow); };
 const forget = id => { if (WS.uid) shadow.u["s:" + id] = [0, Date.now()]; };
+const recOf = (kind, id) => kind === "a" ? attemptById(id) : kind === "f" ? cardById(id) : state.mistakeVault[id];
 const unitTs = k => { const u = shadow.u[k], S = k.startsWith("s:") && sessions.get(idOf(k)); return Math.max(u ? u[1] : 0, S ? S.savedAt || 1 : 0); };
 
 /* ---------- Packing for Firestore ---------- */
@@ -1014,7 +1115,7 @@ async function pullCloud() {
   const want = Object.keys(R.u).filter(k => isNewer(k, R.u[k])), packs = {}, texts = {}, bucketOf = {}; Object.entries(R.b).forEach(([b, l]) => l.forEach(h => { bucketOf[h] = b; }));
   const ids = want.filter(k => k.startsWith("p:") && R.u[k].length > 1).map(idOf); let done = 0;
   await Promise.all([0, 1, 2, 3].map(async () => { while (ids.length) { const id = ids.shift(), x = await cloud.getPack(uid, id); if (x) packs[id] = await unsqueeze(x); if (++done % 3 === 0) await nap(0); } }));
-  const buckets = new Set(); want.forEach(k => { if (/^[avs]:/.test(k) && R.u[k].length > 1) refs(R.u[k][1]).forEach(h => { if (!qStore.has(h) && bucketOf[h]) buckets.add(bucketOf[h]); }); });
+  const buckets = new Set(); want.forEach(k => { if (/^[avsf]:/.test(k) && R.u[k].length > 1) refs(R.u[k][1]).forEach(h => { if (!qStore.has(h) && bucketOf[h]) buckets.add(bucketOf[h]); }); });
   const list = [...buckets]; for (let i = 0; i < list.length; i += 10) { const m = await cloud.getMeta(uid, list.slice(i, i + 10)); for (const b of Object.values(m)) if (b) Object.assign(texts, await unsqueeze(b)); }
   if (WS.uid !== uid || !state) throw conflict();
   Sync.base = R; applyCloud(R, packs, texts);
@@ -1028,7 +1129,7 @@ function isNewer(k, r) {
 /* The value of a unit as cloud text; undefined when it does not exist here */
 function unitValue(k, small) {
   const kind = kindOf(k), id = idOf(k);
-  if (kind === "a" || kind === "v") { const v = kind === "a" ? attemptById(id) : state.mistakeVault[id]; if (!v) return undefined; let e = encCache.get(k); if (!e || e.fp !== shadow.u[k][0]) encCache.set(k, e = slim(kind, v)); return e.json; }
+  if (kind === "a" || kind === "v" || kind === "f") { const v = recOf(kind, id); if (!v) return undefined; let e = encCache.get(k); if (!e || e.fp !== shadow.u[k][0]) encCache.set(k, e = slim(kind, v)); return e.json; }
   if (kind === "st") return JSON.stringify(shadow.u[k][0]); if (kind === "p") return "1";
   const v = (small || smallUnits()).get(k); return v === undefined ? undefined : JSON.stringify(v);
 }
@@ -1041,13 +1142,18 @@ function applyCloud(R, packs, texts) {
   keys.sort((a, b) => (rank[kindOf(a)] ?? 3) - (rank[kindOf(b)] ?? 3)).forEach((k, i, all) => {
     const [ts, v] = R.u[k], gone = R.u[k].length < 2, kind = kindOf(k), id = idOf(k); if (kind !== "p" && !byId.size) state.packs.concat(fresh).forEach(p => p.questions.forEach(q => byId.set(q.id, q)));
     // work brought in at first sign-in is never removed by an old deletion
-    if (gone && /^[pa]:/.test(k) && U[k] && U[k][0] && U[k][1] === 1) { U[k][1] = Date.now(); Sync.gen++; return; }
+    if (gone && /^[paf]:/.test(k) && U[k] && U[k][0] && U[k][1] === 1) { U[k][1] = Date.now(); Sync.gen++; return; }
     if (kind === "p") {
       const cur = packById(id); if (gone) { if (cur) { state.packs = state.packs.filter(p => p !== cur); d.packs.add(id); } U[k] = [0, ts]; n++; return; }
       const p = packs[id]; if (!p || !Array.isArray(p.questions)) return; const old = new Map((cur ? cur.questions : []).map(q => [q.id, q])); p.packId = id; p.questions.forEach((q, j) => { fixQuestion(q, j); keepPics(q, old.get(q.id)); });
       p.status = cur ? cur.status : (U["st:" + id] && U["st:" + id][0]) || "Not Started"; if (cur) replace(cur, p); else { p._ts = ts; fresh.push(p); } d.packs.add(id); U[k] = [packFp(cur || (({ _ts, ...r }) => r)(p)), ts]; n++;
     } else if (kind === "st") { const p = packById(id) || fresh.find(x => x.packId === id); U[k] = [gone ? 0 : v, ts]; if (p) { p.status = gone ? "Not Started" : v; d.packs.add(id); n++; } }
-    else if (kind === "a" || kind === "v") {
+    else if (kind === "f") {
+      const cur = cardById(id);
+      if (gone) { if (cur) state.flashcards = state.flashcards.filter(c => c !== cur); U[k] = [0, ts]; }
+      else { let o; try { o = fixCard(full(v, cur)); } catch (e) { return; } const x = cur ? replace(cur, o) : o; if (!cur) state.flashcards.push(x); const e = slim("f", x); encCache.set(k, e); U[k] = [e.fp, ts]; }
+      cache.cards = null; d.cards.add(id); n++;
+    } else if (kind === "a" || kind === "v") {
       const cur = kind === "a" ? attemptById(id) : state.mistakeVault[id];
       if (gone) { if (cur) { if (kind === "a") state.attempts = state.attempts.filter(a => a !== cur); else delete state.mistakeVault[id]; } U[k] = [0, ts]; }
       else { let o; try { o = full(v, cur); } catch (e) { return; } const x = cur ? replace(cur, o) : o; if (!cur) { if (kind === "a") state.attempts.push(x); else state.mistakeVault[id] = x; } const e = slim(kind, x); encCache.set(k, e); U[k] = [e.fp, ts]; }
@@ -1067,10 +1173,13 @@ function applyCloud(R, packs, texts) {
     }
   });
   if (!n) return;
-  fresh.sort((a, b) => a._ts - b._ts || (a.packId < b.packId ? -1 : 1)).forEach(p => { delete p._ts; state.packs.unshift(p); }); state.attempts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-  const keep = dirty; dirty = freshDirty(); addMissingBuiltins(state); ["packs", "attempts", "vault"].forEach(s => { keep[s].forEach(x => dirty[s].add(x)); d[s].forEach(x => dirty[s].add(x)); d[s].forEach(x => sizes.delete(s + x)); }); dirty.all = keep.all;
+  fresh.sort((a, b) => a._ts - b._ts || (a.packId < b.packId ? -1 : 1)).forEach(p => { delete p._ts; state.packs.unshift(p); }); state.attempts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0)); state.flashcards.sort((a, b) => b.createdAt - a.createdAt);
+  const keep = dirty; dirty = freshDirty(); addMissingBuiltins(state); PARTS.forEach(s => { keep[s].forEach(x => dirty[s].add(x)); d[s].forEach(x => dirty[s].add(x)); d[s].forEach(x => sizes.delete(s + x)); }); dirty.all = keep.all;
   if (subs) rebuildSubjects(); classCache = new WeakMap(); saveState(true); if (prefs) applyPrefs(); renderSoon();
 }
+/* Past midnight the due counts on an open page are out of date */
+let dayShown = getLocalDateStr(0);
+function checkDay() { const t = getLocalDateStr(0); if (t === dayShown) return; dayShown = t; if (state) renderSoon(); }
 /* Shows data from another device without disturbing typing, an open dialog or a running exam */
 let renderT = null;
 function renderSoon() {
@@ -1092,7 +1201,7 @@ async function pushCloud() {
   const add = (k, ts, json) => { const b = B.u[k]; out[k] = b && b[0] > ts ? b : json === null ? [ts] : [ts, JSON.parse(json)]; };
   Object.keys(U).forEach(k => { if (k.startsWith("s:") && sessions.has(idOf(k)) || skip.has(k)) return; const [fp, ts] = U[k]; if (!fp) { if (ts > old || B.u[k]) add(k, ts, null); return; } const v = unitValue(k, small); if (v !== undefined) add(k, ts, v); });
   sessions.forEach((S, id) => { add("s:" + id, unitTs("s:" + id), slim("s", S).json); }); Object.keys(B.u).forEach(k => { if (!out[k]) out[k] = B.u[k]; });
-  const need = new Set(); Object.keys(out).forEach(k => { if (/^[avs]:/.test(k) && out[k].length > 1) refs(out[k][1]).forEach(h => need.add(h)); });
+  const need = new Set(); Object.keys(out).forEach(k => { if (/^[avsf]:/.test(k) && out[k].length > 1) refs(out[k][1]).forEach(h => need.add(h)); });
   const b = {}, dropped = [], have = new Set(); Object.entries(B.b).forEach(([id, l]) => { if (l.some(h => need.has(h))) { b[id] = l; l.forEach(h => have.add(h)); } else dropped.push(id); });
   const groups = []; let g = null, size = 0; need.forEach(h => { if (have.has(h) || !qStore.has(h)) return; const t = qStore.get(h); if (!g || size + t.length > 700000) { groups.push(g = []); size = 0; } g.push([h, t]); size += t.length; });
   const add2 = []; groups.forEach(l => { const id = "q_" + hash(l.map(x => x[0]).join()); b[id] = l.map(x => x[0]); add2.push([id, l]); });
@@ -1301,7 +1410,7 @@ function getHist() {
 function getVaultKeys() {
   if (cache.vault) return cache.vault;
   const m = new Map();
-  Object.values(state.mistakeVault).forEach(v => { if (!m.has(contentKey(v.question))) m.set(contentKey(v.question), v); });
+  pendingMistakes().forEach(([, v]) => { if (!m.has(contentKey(v.question))) m.set(contentKey(v.question), v); });
   return (cache.vault = m);
 }
 function subjectStats(skey) {
@@ -1337,14 +1446,14 @@ function certaintyRows(items) {
 const certaintyTable = items => `<table class="tbl"><thead><tr><th>Certainty Tag</th><th>Attempted</th><th>Accuracy</th><th>Net Marks</th></tr></thead><tbody>${certaintyRows(items).map(r => `<tr><td>${CONF_LABEL[r.b]}</td><td>${r.n}</td><td>${r.n ? ((r.c / r.n) * 100).toFixed(1) + `%<em>${r.c}✓ ${r.n - r.c}✗</em>` : "—"}</td><td class="${r.net > 0 ? "pos" : r.net < 0 ? "neg" : ""}">${signed(r.net)}</td></tr>`).join("")}</tbody></table>`;
 
 /* ==================== WORKSPACE RENDER ==================== */
-const NAV = [["packs", "Dashboard", ICON.home], ["builder", "Quiz Builder", ICON.list], ["vault", "Mistake Vault", ICON.warn], ["analytics", "Analytics", ICON.chart]];
-let dashTab = "packs", builderSubj = null, histSort = { k: "timestamp", d: -1 }, vaultQ = "", vaultType = "all", vaultSubj = "all", vaultStatus = "all", vaultShown = 20; const vaultOpen = new Set();
+const NAV = [["packs", "Dashboard", ICON.home], ["builder", "Quiz Builder", ICON.list], ["vault", "Mistake Vault", ICON.warn], ["cards", "Flashcards", ICON.star], ["analytics", "Analytics", ICON.chart]];
+let dashTab = "packs", builderSubj = null, histSort = { k: "timestamp", d: -1 }, vaultQ = "", vaultType = "all", vaultSubj = "all", vaultStatus = "all", vaultStage = "all", vaultShown = 20; const vaultOpen = new Set();
 /* Older built-in titles start with an institute name; the badge already says it. Stored data is not changed. */
 /* Institute names ("Xyz IAS") are never shown, even when an older saved title or a file name has one */
 const plainTitle = t => { const s = String(t == null ? "" : t), r = s.replace(/\b(?!UPSC\b|CSE\b|BIAS\b)[A-Za-z]+\s?IAS\b(?:\s*[—–|:-]+\s*)?/g, "").replace(/^[a-z]{4,}ias\b/i, "").replace(/\s{2,}/g, " ").replace(/^[\s—–|:-]+|[\s—–|:-]+$/g, ""); return r === s ? s : r || "UPSC Test"; };
 const dispTitle = plainTitle;
 function switchView(v) {
-  flushNote();
+  flushNote(); flushCardNote();
   if (currentView === "exam" && v !== "exam" && activeSession) suspendSession();
   currentView = v;
   ["dash", "exam", "retro"].forEach(x => $("view-" + x).classList.toggle("hidden", x !== v));
@@ -1353,25 +1462,25 @@ function switchView(v) {
   if (v === "exam" && activeSession) { resumeClock(); qStartTime = Date.now(); renderExamQuestion(); }
   window.scrollTo(0, 0);
 }
-const VIEWS = ["packs", "subject", "builder", "vault", "analytics"];
+const VIEWS = ["packs", "subject", "builder", "vault", "cards", "analytics"];
 function renderDash() {
   const view = dashTab === "packs" && currentSubject ? "subject" : dashTab;
   VIEWS.forEach(k => $("tab-" + k).classList.toggle("hidden", k !== view));
-  const parts = { packs: [renderHello, renderQuick, renderPacks, renderPerf, renderWeak], subject: [renderBanner, renderTopics, renderPacks], builder: [renderBuilder], vault: [renderVault], analytics: [renderAnalytics, renderHistory] }[view];
+  const parts = { packs: [renderHello, renderQuick, renderPacks, renderPerf, renderDaily, renderWeak], subject: [renderBanner, renderTopics, renderPacks], builder: [renderBuilder], vault: [renderVault], cards: [renderDeck], analytics: [renderAnalytics, renderHistory] }[view];
   // one unreadable record may spoil its own card, never the whole page
   [renderSide, ...parts, renderStorage, renderMenus].forEach(f => { try { f(); } catch (e) { console.error(f.name, e); showToast("Part of this page could not be shown (" + e.message + "). Your data is safe.", true); } });
 }
 function setTab(t) {
   if (t === "builder" && currentSubject) builderSubj = currentSubject;
   if (t !== "packs" || currentSubject) { topicFilter = null; packTab = "All"; } // the four main views always start unfiltered
-  currentSubject = null; expanded.clear(); dashTab = t; vaultShown = 20; $("search").value = "";
+  currentSubject = null; expanded.clear(); dashTab = t; vaultShown = 20; if (t === "cards") newRound(); if (t !== "vault") vaultStage = "all"; $("search").value = "";
   if (currentView === "dash") { closePops(); document.body.classList.remove("drawer"); renderDash(); window.scrollTo(0, 0); } else switchView("dash");
 }
 const doneMark = `<span class="dn" title="Marked done">${svg(ICON.check)}</span>`;
 /* Topic lists stay closed; the small arrow on the open subject shows them */
 function renderSide() {
-  const pool = getPool(), sc = $("side").scrollTop, v = Object.keys(state.mistakeVault).length;
-  $("side").innerHTML = `<nav aria-label="Main">${NAV.map(([k, t, ic]) => { const on = dashTab === k && !currentSubject; return `<button class="nav ${on ? "on" : ""}" id="nav-${k}" ${on ? `aria-current="page"` : ""} data-act="nav" data-arg="${k}" title="${t}">${svg(ic)}<span class="lbl">${t}</span>${k === "vault" && v ? `<span class="vbadge" title="${plural(v, "pending mistake")}">${v}</span>` : ""}</button>`; }).join("")}</nav>
+  const pool = getPool(), sc = $("side").scrollTop, v = pendingMistakes().length, fc = state.flashcards.length;
+  $("side").innerHTML = `<nav aria-label="Main">${NAV.map(([k, t, ic]) => { const on = dashTab === k && !currentSubject; return `<button class="nav ${on ? "on" : ""}" id="nav-${k}" ${on ? `aria-current="page"` : ""} data-act="nav" data-arg="${k}" title="${t}">${svg(ic)}<span class="lbl">${t}</span>${k === "vault" && v ? `<span class="vbadge" title="${plural(v, "pending mistake")}">${v}</span>` : k === "cards" && fc ? `<span class="vbadge am" title="${plural(fc, "flashcard")}">${fc}</span>` : ""}</button>`; }).join("")}</nav>
     <div class="side-h"><span>Subjects</span></div>` +
     SUBJECTS.map(s => {
       const d = pool.bySubject[s.key], n = new Set(d.entries).size, open = expanded.has(s.key), on = currentSubject === s.key;
@@ -1385,15 +1494,24 @@ function renderSide() {
 
 /* ---------- Dashboard: greeting, quick actions, performance ---------- */
 function renderHello() {
-  const v = Object.keys(state.mistakeVault).length, n = sessions.size;
+  const v = pendingMistakes().length, due = dueMistakes().length, n = sessions.size;
   const card = (cls, act, ic, t, sub) => `<button class="qa ${cls}" data-act="${act}"><span class="qa-i">${svg(ic)}</span><span><b>${t}</b><small>${sub}</small></span></button>`;
   $("hello").innerHTML = `<div class="hello-t"><h1>Welcome back, ${esc(firstName(WS.user))}</h1><p>${new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} • ${plural(v, "Pending Mistake")} • ${plural(n, "Test")} In Progress</p></div>
-    <div class="qas">${card("g", "upload", ICON.filePlus, "Upload New PDF", "Extract questions from any UPSC PDF")}${card("b", "nav-builder", ICON.cross, "Build Custom Quiz", "Mix subjects, topics &amp; Current Affairs")}${v ? card("r", "retry-all", ICON.target, `Retry ${plural(v, "Mistake")}`, "Clear your pending Mistake Vault") : card("r", "retry-all", ICON.target, "All Clear — 0 Mistakes", "Wrong and skipped answers will land here")}</div>`;
+    <div class="qas">${card("g", "upload", ICON.filePlus, "Upload New PDF", "Extract questions from any UPSC PDF")}${card("b", "nav-builder", ICON.cross, "Build Custom Quiz", "Mix subjects, topics &amp; Current Affairs")}${v ? card("r", "retry-all", ICON.target, `Retry ${plural(v, "Mistake")}`, `Clear your pending Mistake Vault${due ? ` <span class="due-p">${due} Due Today</span>` : ""}`) : card("r", "retry-all", ICON.target, "All Clear — 0 Mistakes", "Wrong and skipped answers will land here")}</div>`;
 }
 function renderPerf() {
-  const at = state.attempts, c = at.reduce((a, t) => a + t.correct, 0), n = at.reduce((a, t) => a + t.correct + t.wrong, 0), p = n ? (c / n) * 100 : 0, last = at[0], v = Object.keys(state.mistakeVault).length, R = 45, C = 2 * Math.PI * R;
+  const at = state.attempts, c = at.reduce((a, t) => a + t.correct, 0), n = at.reduce((a, t) => a + t.correct + t.wrong, 0), p = n ? (c / n) * 100 : 0, last = at[0], v = pendingMistakes().length, R = 45, C = 2 * Math.PI * R;
   $("perf").innerHTML = `<h2>Performance Overview</h2><div class="perf"><div class="ring"><div class="ring-in"><svg viewBox="0 0 104 104" role="img" aria-label="${n ? p.toFixed(1) + "% overall accuracy" : "No accuracy yet"}"><circle cx="52" cy="52" r="${R}" class="ring-t"/>${n && p ? `<circle cx="52" cy="52" r="${R}" class="ring-v" stroke-dasharray="${((p / 100) * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 52 52)"/>` : ""}</svg><div><b>${n ? p.toFixed(1) + "%" : "—"}</b><small>Accuracy</small></div></div><strong>Overall Accuracy</strong><small>Target 75%</small></div>
     <dl><div><dd>${at.length}</dd><dt>Tests Done</dt></div><div><dd>${last ? `${last.score.toFixed(2)} <span>/ ${last.maxScore}</span>` : `— <span>/ 200</span>`}</dd><dt>Latest Score</dt></div><div class="${v ? "bad" : ""}"><dd>${v}</dd><dt>Mistakes Pending</dt></div></dl></div>`;
+}
+/* Daily Revision and the Flashcards deck. Hidden until there is something to revise. */
+function renderDaily() {
+  const all = pendingMistakes(), due = dueMistakes(), fc = state.flashcards, on = state.attempts.length > 0 || all.length > 0 || fc.length > 0; $("daily").classList.toggle("hidden", !on); if (!on) { $("daily").innerHTML = ""; return; }
+  const count = (l, d) => l.filter(([, v]) => srsOf(v).stage === d).length;
+  $("daily").innerHTML = `<div class="dr-h"><h2>Daily Revision &amp; ★ Deck</h2><span class="due-p ${due.length ? "" : "none"}" role="status">${due.length ? due.length + " Due Today" : "All Caught Up ✓"}</span></div><p class="dr-s">1-2-4-7-14-21 Spaced Repetition</p>
+    <div class="dr-g">${SRS_STAGES.map(d => { const n = count(all, d), k = count(due, d); return `<button class="${k ? d < 4 ? "g" : "a" : ""}" data-act="stage-jump" data-arg="${d}" title="${plural(n, "mistake")} at the ${d}-day stage, ${k} due now">D${d}: ${n}</button>`; }).join("")}</div>
+    <div class="dr-a"><span>${plural(due.length, "mistake")} due for recall</span><button class="btn em sm" data-act="revise-due" ${due.length ? "" : "disabled"}>Revise Now →</button></div>
+    <div class="dr-d"><span aria-hidden="true">${svg(ICON.star)}</span><div><b>Lucky-Right &amp; Flashcards</b><small>${fc.filter(isLuckyCard).length} Lucky-Right • ${fc.filter(isStarCard).length} Starred Bytes</small></div><button class="btn ao sm" data-act="nav" data-arg="cards">Open Deck (${fc.length})</button></div>`;
 }
 const weakRow = r => { const p = accPct(r), u = urgency(p); return `<div class="wk"><div class="wk-m"><div class="wk-t"><b>${esc(r.topic)}</b><span>${esc(SUBJ[r.subject].name)} — <em class="${u}">${Math.round(p)}%</em></span></div><div class="wk-b" title="${r.c} right, ${r.w} wrong"><i class="${u}" style="width:${Math.max(3, p)}%"></i></div></div><button class="btn out sm" data-act="practice" data-arg="${esc(r.key)}" aria-label="Practice ${esc(r.topic)}">Practice</button></div>`; };
 function renderWeak() {
@@ -1546,7 +1664,7 @@ function packCard(p, i) {
 }
 /* Custom, practice and retry quizzes that were saved half-way */
 function quizCard(S, i) {
-  const id = esc(S.id), kind = /^Mistake/.test(S.testType) ? "Mistake Retry" : /^Topic/.test(S.testType) ? "Topic Practice" : S.testType === QUICK_TYPE ? "Quick Quiz" : "Custom Quiz";
+  const id = esc(S.id), kind = /^Mistake/.test(S.testType) ? "Mistake Retry" : /^Topic/.test(S.testType) ? "Topic Practice" : S.testType === QUICK_TYPE ? "Quick Quiz" : S.testType === DECK_TYPE ? "Flashcard Quiz" : "Custom Quiz";
   return `<article class="pk"><div class="pk-l"><div class="pk-t"><span class="src src-q">${kind}</span><span class="chip2">${plural(S.questions.length, "Q")}</span>${progPill(S)}</div><h3>${esc(dispTitle(S.packTitle))}</h3><p>${savedLine(S)}</p></div>
     <div class="pk-a"><button class="btn amb main" data-act="resume" data-arg="${id}">Resume</button><button class="btn out sqr" data-act="rename-quiz" data-arg="${id}" aria-label="Edit quiz title" title="Edit title">${svg(ICON.pencil)}</button>${moreMenu("qm-" + i, [["restart-quiz", ICON.retry, "Start Over", "", S.id], ["discard", ICON.trash, "Discard Quiz", "danger", S.id]])}</div></article>`;
 }
@@ -1566,6 +1684,10 @@ const statusTag = s => s === "wrong" ? `<span class="tag t-red">Wrong</span>` : 
 const normTag = t => LEGACY_TAGS[t] || t || "";
 const allMistakes = () => Object.entries(state.mistakeVault);
 function renderVault() {
+  const all = pendingMistakes(), due = dueMistakes().length, m = allMistakes().length - all.length; if (vaultStage === MASTERED && !m) vaultStage = "all";
+  $("v-due").textContent = `Due Today (${due})`; $("v-due").classList.toggle("on", vaultStage === "due"); $("v-due").setAttribute("aria-pressed", vaultStage === "due");
+  $("revise-due").textContent = `Revise Due Today (${due}) →`; $("revise-due").disabled = !due;
+  $("v-stage").innerHTML = [["all", "All Pending", all.length], ...SRS_STAGES.map(d => [String(d), "D" + d, all.filter(([, v]) => srsOf(v).stage === d).length]), ...(m ? [[MASTERED, "Mastered", m]] : [])].map(([k, t, n]) => `<button class="${vaultStage === k ? "on" : ""}" aria-pressed="${vaultStage === k}" data-act="vault-stage" data-arg="${k}">${t} (${n})</button>`).join("");
   const subs = {}; allMistakes().forEach(([, m]) => { const k = classify(m.question).subject; subs[k] = (subs[k] || 0) + 1; }); if (vaultSubj !== "all" && !subs[vaultSubj]) vaultSubj = "all";
   $("v-subj").innerHTML = optHtml([["all", "All subjects"], ...SUBJECTS.filter(s => subs[s.key]).map(s => [s.key, `${s.name} (${subs[s.key]})`])], vaultSubj);
   $("vt").innerHTML = optHtml([["all", "All mistake types"], ...MISTAKE_TAGS.map(t => [t, t]), ["", "Not tagged yet"]], vaultType);
@@ -1574,21 +1696,83 @@ function renderVault() {
 }
 function vaultList() {
   const q = vaultQ.trim().toLowerCase();
-  return allMistakes().filter(([, m]) => (vaultSubj === "all" || classify(m.question).subject === vaultSubj) && (vaultType === "all" || normTag(m.mistakeTag) === vaultType) && (vaultStatus === "all" || (m.lastStatus === "wrong") === (vaultStatus === "wrong")) && (!q || [qText(m.question), subLabel(m.question), m.note, m.packTitle].join(" ").toLowerCase().includes(q)));
+  return allMistakes().filter(([, m]) => (vaultStage === MASTERED ? isMastered(m) : !isMastered(m) && (vaultStage === "all" || (vaultStage === "due" ? isDue(m) : srsOf(m).stage === Number(vaultStage)))) && (vaultSubj === "all" || classify(m.question).subject === vaultSubj) && (vaultType === "all" || normTag(m.mistakeTag) === vaultType) && (vaultStatus === "all" || (m.lastStatus === "wrong") === (vaultStatus === "wrong")) && (!q || [qText(m.question), subLabel(m.question), m.note, m.packTitle].join(" ").toLowerCase().includes(q)));
 }
 /* The newest attempt that contains this question: your choice and its note live there too */
 function lastItem(id) { for (const a of state.attempts) { const it = a.items.find(x => x.question.id === id); if (it) return [a, it]; } return []; }
 function vaultRow([id, m]) {
   const q = m.question, open = vaultOpen.has(id), it = open ? lastItem(id)[1] : null, stem = String(q.stem);
-  return `<div class="vrow"><button class="vhead" data-act="vault-open" data-arg="${esc(id)}" aria-expanded="${open}"><b>${esc(subLabel(q))}</b><span class="row" style="gap:6px">${m.wrongCount > 1 ? `<span class="tag t-slate">Missed ${m.wrongCount} times</span>` : ""}${normTag(m.mistakeTag) ? `<span class="tag t-purple">${esc(normTag(m.mistakeTag))}</span>` : ""}${statusTag(m.lastStatus)}</span>${open ? "" : `<p>${esc(stem.slice(0, 190))}${stem.length > 190 ? "…" : ""}</p>`}</button>
+  return `<div class="vrow"><div class="vtop"><button class="vhead" data-act="vault-open" data-arg="${esc(id)}" aria-expanded="${open}"><b>${esc(subLabel(q))}</b><span class="row" style="gap:6px">${stagePills(m)}${m.wrongCount > 1 ? `<span class="tag t-slate">Missed ${m.wrongCount} times</span>` : ""}${normTag(m.mistakeTag) ? `<span class="tag t-purple">${esc(normTag(m.mistakeTag))}</span>` : ""}${statusTag(m.lastStatus)}</span>${open ? "" : `<p>${esc(stem.slice(0, 190))}${stem.length > 190 ? "…" : ""}</p>`}</button>${starBtn(q, "v:" + id)}</div>
     ${open ? `<div class="vbody sol">${questionHtml(q)}${solvedOptsHtml(q, it ? it.selected : null, m.lastStatus)}${tagBoxHtml({ mistakeTag: m.mistakeTag, note: m.note }, "vtag", id, "vnote")}${solutionHtml(q)}</div>` : `<input class="vnote" data-vnote="${esc(id)}" value="${esc(m.note)}" placeholder="Add a takeaway note" aria-label="Takeaway note"/>`}</div>`;
 }
 function renderVaultList() {
-  const all = allMistakes().length, list = vaultList(), b = $("retry-shown");
-  $("va-count").textContent = !all ? "Wrong and skipped answers land here after each test" : list.length === all ? `${plural(all, "question")} to clear. Answer one correctly on a retry and it leaves the vault.` : `${list.length} of ${plural(all, "question")} match your filters`;
+  const all = pendingMistakes().length, any = allMistakes().length, list = vaultList(), b = $("retry-shown");
+  $("va-count").textContent = !any ? "Wrong and skipped answers land here after each test" : vaultStage === MASTERED ? `${plural(list.length, "question")} mastered. They are kept here for reference.` : list.length === all ? `${plural(all, "question")} to clear. Each right answer moves one to the next stage, and after D21 it is mastered.` : `${list.length} of ${plural(all, "question")} match your filters`;
   b.textContent = list.length ? `Retry Filtered Mistakes (${list.length})` : "Retry Filtered Mistakes"; b.disabled = !list.length;
-  $("vlist").innerHTML = list.slice(0, vaultShown).map(vaultRow).join("") + (list.length > vaultShown ? `<button class="btn out" style="margin-top:14px" data-act="vault-more">Show 20 more</button>` : "") || `<div class="empty">${all ? "Nothing matches these filters." : "All clear. You have no pending mistakes."}</div>`;
+  $("vlist").innerHTML = list.slice(0, vaultShown).map(vaultRow).join("") + (list.length > vaultShown ? `<button class="btn out" style="margin-top:14px" data-act="vault-more">Show 20 more</button>` : "") || `<div class="empty">${any && (all || vaultStage !== "all") ? "Nothing matches these filters." : "All clear. You have no pending mistakes."}</div>`;
 }
+
+/* ==================== FLASHCARDS VIEW ==================== */
+const DECK_TYPE = "Flashcards", DECK_KINDS = [["all", "All", () => true], ["lucky", "Lucky-Right", isLuckyCard], ["star", "Starred Bytes", isStarCard]];
+let deck = { kind: "all", subj: "all", mode: "flip", ids: [], pos: 0, back: false, got: new Set(), shown: 20 }; const deckOpen = new Set();
+const cardSubj = c => classify(c.question).subject;
+/* Cards you asked to keep reviewing come first, then new ones, then those you have not seen for the longest time */
+function deckList() {
+  const f = DECK_KINDS.find(k => k[0] === deck.kind)[2], rank = c => c.lastResult === "again" ? 0 : c.lastReviewedAt ? 2 : 1;
+  return state.flashcards.filter(c => f(c) && (deck.subj === "all" || cardSubj(c) === deck.subj)).sort((a, b) => rank(a) - rank(b) || (a.lastReviewedAt || 0) - (b.lastReviewedAt || 0) || b.createdAt - a.createdAt);
+}
+function newRound() { Object.assign(deck, { ids: [], pos: 0, back: false, got: new Set(), shown: 20 }); }
+/* The order stays fixed during a round, also when a card is removed or arrives from another device */
+function syncDeck(list) {
+  const have = new Set(list.map(c => c.id)), cur = deck.ids[deck.pos], old = deck.ids.filter(id => have.has(id)), known = new Set(old); deck.ids = old.concat(list.map(c => c.id).filter(id => !known.has(id)));
+  const at = deck.ids.indexOf(cur); if (at >= 0) deck.pos = at; else { deck.pos = Math.max(0, Math.min(deck.pos, deck.ids.length - 1)); deck.back = false; }
+}
+const cardBadges = c => `${isLuckyCard(c) ? `<span class="xpl w">Lucky-Right</span>` : ""}${isStarCard(c) ? `<span class="xpl w">★ Starred</span>` : ""}`;
+const cardNote = c => `<input class="vnote" data-cnote="${c.id}" value="${esc(c.note)}" placeholder="Add a one-line personal note" aria-label="Personal note"/>`;
+const plainOpts = q => solvedRow({ options: q.options, answerKey: "" }, { selected: null });
+function flipCard(c) {
+  const q = c.question, k = classify(q), n = deck.ids.length, i = deck.pos, meta = metaOfQ(q), prev = `<button class="xb" data-act="deck-move" data-arg="-1" ${i ? "" : "disabled"}>← Prev</button>`, next = `<button class="xb" data-act="deck-move" data-arg="1" ${i < n - 1 ? "" : "disabled"}>Next →</button>`;
+  const head = `<div class="xqh"><div><span class="xpl t">${esc(SUBJ[k.subject].name)}${k.topic && k.topic !== "General" && k.topic !== SUBJ[k.subject].name ? " • " + esc(k.topic) : ""}</span>${cardBadges(c)}</div><span class="fc-n" role="status">Card ${i + 1} of ${n}${deck.got.size ? ` • ${deck.got.size} recalled` : ""}</span></div>`;
+  if (!deck.back) return `<article class="xc xqc" id="fcard" tabindex="-1">${head}${questionHtml(q)}${plainOpts(q)}<div class="fc-f">${prev}<button class="xb bl2" data-act="deck-flip">Show Answer &amp; Bytes (Space)</button>${next}</div></article>`;
+  return `<article class="xc xqc" id="fcard" tabindex="-1">${head}<details class="fc-q"><summary>Show the question again</summary>${questionHtml(q)}${solvedRow(q, { selected: null })}</details>${solutionGrid(q)}
+    ${meta.length ? `<div class="xcf"><div class="xme">${meta.map(([l, v]) => `<span><b>${esc(l)}:</b> ${linkHtml(v)}</span>`).join("")}</div></div>` : ""}<div class="fc-note">${cardNote(c)}</div>
+    <div class="fc-f">${prev}<div><button class="xb am" data-act="deck-again" title="Show this card again in this round">Keep Reviewing</button><button class="xb gr2" data-act="deck-got" title="You remembered it">Got It ✓</button><button class="xb mu" data-act="deck-drop" data-arg="${c.id}" title="Take this card out of the deck">Remove ★</button></div>${next}</div></article>`;
+}
+function deckRow(c) {
+  const q = c.question, open = deckOpen.has(c.id), stem = String(q.stem);
+  return `<div class="vrow"><div class="vtop"><button class="vhead" data-act="deck-open" data-arg="${c.id}" aria-expanded="${open}"><b>${esc(subLabel(q))}</b><span class="row" style="gap:6px">${c.reviewCount ? `<span class="tag t-slate">Reviewed ${plural(c.reviewCount, "time")}</span>` : ""}${isLuckyCard(c) ? `<span class="tag t-amber">Lucky-Right</span>` : ""}${isStarCard(c) ? `<span class="tag t-amber">★ Starred</span>` : ""}</span>${open ? "" : `<p>${esc(stem.slice(0, 190))}${stem.length > 190 ? "…" : ""}</p>`}</button><button class="starb" data-act="deck-drop" data-arg="${c.id}">Remove ★</button></div>
+    ${open ? `<div class="vbody sol">${questionHtml(q)}${solvedOptsHtml(q, null, "")}${solutionHtml(q)}</div>` : ""}${cardNote(c)}</div>`;
+}
+function renderDeck(flip) {
+  const all = state.flashcards, subs = {}; all.forEach(c => { const k = cardSubj(c); subs[k] = (subs[k] || 0) + 1; }); if (deck.subj !== "all" && !subs[deck.subj]) deck.subj = "all";
+  const list = deckList(), n = list.length; syncDeck(list); const over = n > 0 && deck.ids.every(id => deck.got.has(id)), c = cardById(deck.ids[deck.pos]);
+  const seg = [["flip", "Flip Study Mode"], ["list", "List View"]].map(([k, t]) => `<button class="${deck.mode === k ? "on" : ""}" aria-pressed="${deck.mode === k}" data-act="deck-mode" data-arg="${k}">${t}</button>`).join("");
+  const body = !all.length ? `<section class="card"><div class="empty">Your deck is empty. Questions you get right on a 50-50 or a guess are saved here after each test. You can also press ☆ Star on any question in Retrospection or the Mistake Vault.</div></section>` : !n ? `<section class="card"><div class="empty">No cards match these filters.</div></section>`
+    : deck.mode === "list" ? `<section class="card" id="dlist">${list.slice(0, deck.shown).map(deckRow).join("")}${n > deck.shown ? `<button class="btn out" style="margin-top:14px" data-act="deck-more">Show 20 more</button>` : ""}</section>`
+    : over ? `<div class="fcw"><section class="card fc-end" id="fcard" tabindex="-1"><h2>Round complete</h2><p>You recalled ${n === 1 ? "the only card" : `all ${n} cards`} in this deck.</p><div class="row"><button class="btn out" data-act="deck-round">Study Again</button><button class="btn pri" data-act="deck-quiz">Quiz This Deck →</button></div></section></div>` : `<div class="fcw">${flipCard(c)}</div>`;
+  $("tab-cards").innerHTML = `<div class="vh"><h1>Flashcards</h1><p>Questions you got right by luck, and the ones you starred</p></div>
+    <div class="card fl-b"><div class="row"><div class="fpills" role="group" aria-label="Filter cards">${DECK_KINDS.map(([k, t, f]) => `<button class="${deck.kind === k ? "on" : ""}" aria-pressed="${deck.kind === k}" data-act="deck-kind" data-arg="${k}">${t} (${all.filter(f).length})</button>`).join("")}</div><select class="sel" id="deck-subj" aria-label="Filter by subject">${optHtml([["all", "All subjects"], ...SUBJECTS.filter(s => subs[s.key]).map(s => [s.key, `${s.name} (${subs[s.key]})`])], deck.subj)}</select></div><div class="row"><div class="seg" role="group" aria-label="View">${seg}</div><button class="btn pri" data-act="deck-quiz" ${n ? "" : "disabled"}>Quiz This Deck →</button></div></div>${body}`;
+  if (flip !== true) return; const f = $("fcard"); if (!f) return;
+  f.classList.add("fc-in"); f.focus({ preventScroll: true }); const y = f.getBoundingClientRect().top; if (y < 60) window.scrollBy(0, y - 76); // a long answer leaves the page scrolled down
+}
+const deckLive = () => currentView === "dash" && dashTab === "cards" && !currentSubject && deck.mode === "flip" && !!document.querySelector("#fcard .fc-f");
+function deckFlip() { flushCardNote(); deck.back = !deck.back; renderDeck(true); }
+function deckMove(d) { const to = deck.pos + d; if (to < 0 || to >= deck.ids.length) return; flushCardNote(); deck.pos = to; deck.back = false; renderDeck(true); }
+/* Got It takes the card out of this round; Keep Reviewing brings it round again */
+function deckRate(got) {
+  flushCardNote(); const id = deck.ids[deck.pos], c = cardById(id), n = deck.ids.length; if (!c) return;
+  c.reviewCount++; c.lastReviewedAt = Date.now(); c.lastResult = got ? "got" : "again"; touch("cards", id); if (got) deck.got.add(id); else deck.got.delete(id);
+  for (let i = 1; i <= n; i++) { const j = (deck.pos + i) % n; if (!deck.got.has(deck.ids[j])) { deck.pos = j; break; } }
+  deck.back = false; saveState(); renderDeck(true);
+}
+function startDeckQuiz() {
+  const l = deckList(), vault = getVaultKeys(); if (!l.length) return; flushCardNote();
+  const entries = shuffle(l.slice()).map(c => { const v = vault.get(contentKey(c.question)), q = v ? v.question : c.question; return { q, marking: markingFor(q) }; });
+  launchExamSession({ title: `Flashcards Quiz (${entries.length} Qs)`, entries, durationMinutes: autoMinutes(entries), testType: DECK_TYPE });
+}
+let cardNoteT = null, cardNoteEl = null;
+function cardNoteTyped(t) { cardNoteEl = t; clearTimeout(cardNoteT); cardNoteT = setTimeout(flushCardNote, 450); }
+function flushCardNote() { clearTimeout(cardNoteT); const t = cardNoteEl; cardNoteEl = null; if (!t || !state) return; const c = cardById(t.dataset.cnote); if (c && c.note !== t.value) { c.note = t.value; touch("cards", c.id); saveState(); } }
 
 /* ---------- Analytics ---------- */
 const barHtml = (label, pct, color, val) => `<div><b>${esc(label)}</b><span><i style="width:${Math.max(pct ? 2 : 0, pct)}%;background:${color}"></i></span><em>${val}</em></div>`;
@@ -1615,7 +1799,7 @@ const byteLen = v => typeof v === "string" ? v.length : v && typeof v === "objec
 function recordBytes() {
   let t = byteLen(metaOf(state));
   const add = (store, id, r) => { const k = store + id; if (!sizes.has(k)) sizes.set(k, byteLen(r)); t += sizes.get(k); };
-  state.packs.forEach(p => add("packs", p.packId, p)); state.attempts.forEach(a => add("attempts", a.attemptId, a)); Object.entries(state.mistakeVault).forEach(([id, v]) => add("vault", id, v));
+  state.packs.forEach(p => add("packs", p.packId, p)); state.attempts.forEach(a => add("attempts", a.attemptId, a)); Object.entries(state.mistakeVault).forEach(([id, v]) => add("vault", id, v)); state.flashcards.forEach(c => add("cards", c.id, c));
   return t;
 }
 let storageRun = 0;
@@ -1716,6 +1900,7 @@ function eachCopy(match, fn) {
   state.packs.forEach(p => { if (p.questions.filter(hit).length) touch("packs", p.packId); });
   state.attempts.forEach(a => { if (a.items.filter(it => hit(it.question)).length) touch("attempts", a.attemptId); });
   Object.entries(state.mistakeVault).forEach(([id, v]) => { if (hit(v.question)) touch("vault", id); });
+  state.flashcards.forEach(c => { if (hit(c.question)) { const k = classify(c.question); c.subject = k.subject; c.topic = k.topic; touch("cards", c.id); } });
   cache = {};
 }
 function deleteSubject(k) {
@@ -1879,7 +2064,7 @@ async function mergeSolutionsPdf(p, file) {
 /* ==================== BACKUP, RESTORE, RESET ==================== */
 function resetHistory() {
   const a = state.attempts.length, v = Object.keys(state.mistakeVault).length;
-  openModal("Reset Attempt History?", `This permanently deletes <b>${plural(a, "attempt")}</b>${WS.uid ? " here and in your cloud account" : ""}. All ${plural(state.packs.length, "test pack")}, your subjects, your topics and any half-finished exam will be kept. Export a backup first if you may want this data later.<label><input type="checkbox" id="reset-vault" checked /> <span>Also clear the Mistake Vault (${plural(v, "question")}, with tags and notes)</span></label><label><input type="checkbox" id="reset-status" /> <span>Also set every test back to “Not Started”</span></label>`, [
+  openModal("Reset Attempt History?", `This permanently deletes <b>${plural(a, "attempt")}</b>${WS.uid ? " here and in your cloud account" : ""}. All ${plural(state.packs.length, "test pack")}, your subjects, your topics and any half-finished exam will be kept. Your ${plural(state.flashcards.length, "flashcard")} stay${state.flashcards.length === 1 ? "s" : ""} too. Export a backup first if you may want this data later.<label><input type="checkbox" id="reset-vault" checked /> <span>Also clear the Mistake Vault (${plural(v, "question")}, with tags and notes)</span></label><label><input type="checkbox" id="reset-status" /> <span>Also set every test back to “Not Started”</span></label>`, [
     { text: "Cancel" },
     { text: "Reset History", cls: "red", form: true, fn: () => {
       state.attempts.forEach(x => touch("attempts", x.attemptId)); state.attempts = [];
@@ -1890,10 +2075,10 @@ function resetHistory() {
 }
 /* Written record by record, so a large library never has to fit into one string */
 function backupBlob() {
-  const { packs, attempts, mistakeVault, legacySeen, ...rest } = state, parts = [`{\n"app":"upsc-prelims-engine",\n"exportedAt":${JSON.stringify(new Date().toISOString())}`];
+  const { packs, attempts, mistakeVault, flashcards, legacySeen, ...rest } = state, parts = [`{\n"app":"upsc-prelims-engine",\n"exportedAt":${JSON.stringify(new Date().toISOString())}`];
   Object.entries(rest).forEach(([k, v]) => { if (v !== undefined && k !== "app" && k !== "exportedAt") parts.push(`,\n${JSON.stringify(k)}:${JSON.stringify(v)}`); });
   const arr = (name, list) => { parts.push(`,\n"${name}":[`); list.forEach((x, i) => parts.push((i ? ",\n" : "\n") + JSON.stringify(x))); parts.push("]"); };
-  arr("packs", packs); arr("attempts", attempts); arr("sessions", [...sessions.values()]);
+  arr("packs", packs); arr("attempts", attempts); arr("flashcards", flashcards); arr("sessions", [...sessions.values()]);
   parts.push(`,\n"mistakeVault":{`); Object.entries(mistakeVault).forEach(([id, v], i) => parts.push((i ? ",\n" : "\n") + JSON.stringify(id) + ":" + JSON.stringify(v))); parts.push("}\n}");
   return new Blob(parts, { type: "application/json" });
 }
@@ -1910,8 +2095,8 @@ function restoreBackup(d) {
     [...sessions.keys()].forEach(id => dropSession(id)); saved.forEach(S => { sessions.set(S.id, S); putSession(S); });
     rebuildSubjects(); applyPrefs(); const p = saveState(); renderDash(); return p.then(ok => { if (ok) showToast(`Restored ${plural(state.packs.length, "pack")}, ${plural(state.attempts.length, "attempt")} and ${plural(Object.keys(state.mistakeVault).length, "vault question")}.`); });
   };
-  if (!state.attempts.length && !Object.keys(state.mistakeVault).length && !state.customSubjects.length && !sessions.size && state.packs.every(p => BUILTIN_PACKS.some(b => b.packId === p.packId))) return apply();
-  openModal("Replace current data?", `The backup has ${plural(next.packs.length, "pack")}, ${plural(next.attempts.length, "attempt")}, ${plural(Object.keys(next.mistakeVault).length, "vault question")} and ${plural(next.customSubjects.length, "custom subject")}. It will replace everything stored in ${WS.uid ? "your account, on all your devices" : "this browser"}.`, [{ text: "Cancel" }, { text: "Restore Backup", cls: "pri", fn: apply }]);
+  if (!state.attempts.length && !Object.keys(state.mistakeVault).length && !state.customSubjects.length && !state.flashcards.length && !sessions.size && state.packs.every(p => BUILTIN_PACKS.some(b => b.packId === p.packId))) return apply();
+  openModal("Replace current data?", `The backup has ${plural(next.packs.length, "pack")}, ${plural(next.attempts.length, "attempt")}, ${plural(Object.keys(next.mistakeVault).length, "vault question")}, ${plural(next.flashcards.length, "flashcard")} and ${plural(next.customSubjects.length, "custom subject")}. It will replace everything stored in ${WS.uid ? "your account, on all your devices" : "this browser"}.`, [{ text: "Cancel" }, { text: "Restore Backup", cls: "pri", fn: apply }]);
 }
 
 /* ==================== EXAM MODE ==================== */
@@ -1921,11 +2106,13 @@ function startPack(id) {
   if (sessions.has(id)) { resumeSession(id); return; }
   launchExamSession({ title: p.title, packId: p.packId, entries: p.questions.map(q => ({ q, marking: markingFor(q, p) })), durationMinutes: packMinutes(p), testType: packType(p) + (p.isCurrentAffairs ? " • Current Affairs" : "") });
 }
-function startMistakeVaultQuiz(skey, list) {
-  const es = (list || Object.values(state.mistakeVault).filter(m => !skey || inSubject(m.question, skey))).map(m => ({ q: m.question, marking: normMarking(m.marking) || markingFor(m.question) }));
+function startMistakeVaultQuiz(skey, list, name) {
+  const es = (list || pendingMistakes().map(x => x[1]).filter(m => !skey || inSubject(m.question, skey))).map(m => ({ q: m.question, marking: normMarking(m.marking) || markingFor(m.question) }));
   if (!es.length) { showToast("All clear. You have no pending mistakes."); return; }
-  launchExamSession({ title: `Mistake Vault Re-Attempt (${es.length} Qs)`, entries: es, durationMinutes: autoMinutes(es), testType: "Mistake Vault" });
+  launchExamSession({ title: `${name || "Mistake Vault Re-Attempt"} (${es.length} Qs)`, entries: es, durationMinutes: autoMinutes(es), testType: "Mistake Vault" });
 }
+/* Only what is due or overdue, longest overdue first */
+function reviseDue() { const l = dueMistakes().map(x => x[1]).sort((a, b) => { const x = srsOf(a).next, y = srsOf(b).next; return x < y ? -1 : x > y ? 1 : 0; }); if (l.length) startMistakeVaultQuiz(null, l, "Daily Revision"); else showToast("Nothing is due today."); }
 function setPackStatus(id, s) { const p = id && packById(id); if (p && p.status !== s) { p.status = s; touch("packs", id); return true; } return false; }
 function resumeSession(id) {
   const S = sessions.get(id), p = S && S.packId && packById(S.packId); if (!S) return;
@@ -2070,22 +2257,30 @@ function finalizeExam() {
     n[status]++; score += marks; if (q.answerKey) max += m.correct;
     return { question: q, selected: r.selected, firstSelected: r.firstSelected, flips: r.flips, confidence: r.confidence || "Untagged", timeSec: r.timeSec, status, marks, mistakeTag: "", note: "" };
   });
-  // Correct answers leave the vault first (including copies of the same question), then new mistakes go in
-  const right = new Set(items.filter(it => it.status === "correct").map(it => contentKey(it.question)));
-  Object.entries(state.mistakeVault).forEach(([id, v]) => { if (right.has(contentKey(v.question))) { delete state.mistakeVault[id]; touch("vault", id); } });
+  // Spaced repetition: one result per question, counted once for every copy in the vault. A wrong or skipped copy outweighs a right one.
+  const revision = S.testType === "Mistake Vault", ids = new Set(items.map(it => it.question.id)), res = new Map(), done = new Map(), moved = [0, 0, 0];
+  items.forEach(it => { if (it.status !== "nokey") [contentKey(it.question), "#" + it.question.id].forEach(k => { if (it.status !== "correct") res.set(k, false); else if (!res.has(k)) res.set(k, true); }); });
+  Object.entries(state.mistakeVault).forEach(([id, v]) => {
+    const k = contentKey(v.question), l = [res.get(k), res.get("#" + id)].filter(x => x !== undefined); if (!l.length) return; touch("vault", id);
+    if (l.every(Boolean)) { srsRight(v); moved[isMastered(v) ? 1 : 0]++; }
+    else if (isMastered(v) && !ids.has(id)) { done.set(k, v); delete state.mistakeVault[id]; } // it starts again below, under the copy just missed
+    else Object.assign(v, srsMiss());
+  });
   items.forEach((it, i) => {
     if (it.status === "correct" || it.status === "nokey") return;
-    const p = before[it.question.id] || {};
-    state.mistakeVault[it.question.id] = { question: it.question, packTitle: S.packTitle, wrongCount: (p.wrongCount || 0) + 1, lastStatus: it.status, mistakeTag: p.mistakeTag || "", note: p.note || "", marking: S.markings[i] };
-    touch("vault", it.question.id); it.mistakeTag = p.mistakeTag || ""; it.note = p.note || "";
+    const p = before[it.question.id] || done.get(contentKey(it.question)) || {};
+    state.mistakeVault[it.question.id] = { question: it.question, packTitle: revision && p.packTitle || S.packTitle, wrongCount: (p.wrongCount || 0) + 1, lastStatus: it.status, mistakeTag: p.mistakeTag || "", note: p.note || "", marking: S.markings[i], ...srsMiss() };
+    touch("vault", it.question.id); it.mistakeTag = p.mistakeTag || ""; it.note = p.note || ""; moved[2]++;
   });
+  // Right answers that were not certain go into the Flashcards deck
+  items.forEach(it => { if (luckyAnswer(it)) putCard(it.question, "lucky-right", (before[it.question.id] || {}).packTitle || S.packTitle); });
   const same = S.markings.every(m => m.correct === S.markings[0].correct && m.wrong === S.markings[0].wrong);
   const attempt = { attemptId: "att-" + Date.now(), timestamp: Date.now(), packTitle: S.packTitle, packId: S.packId, total: items.length, ...n, score: Number(score.toFixed(2)), maxScore: Number(max.toFixed(2)), elapsedSec: S.elapsedSec, items, testType: S.testType, ...(S.subject ? { subject: S.subject } : {}), marking: same ? S.markings[0] : null };
   state.attempts.unshift(attempt); touch("attempts", attempt.attemptId);
   // first submission = Done; submitting a test that was already done = Revised
   setPackStatus(S.packId, S.prevStatus === "Done" || S.prevStatus === "Revised" ? "Revised" : "Done");
   activeSession = null; qStartTime = null; clearTimeout(liveT); sessions.delete(S.id); forget(S.id);
-  saveState().then(ok => { if (ok) { dropSession(S.id); showToast("Quiz submitted! Retrospection and verbatim PDF solutions are ready."); } });
+  saveState().then(ok => { if (ok) { dropSession(S.id); showToast(revision ? `Revision saved: ${moved[0]} moved up a stage${moved[1] ? `, ${moved[1]} mastered` : ""}, ${moved[2]} back to D1.` : "Quiz submitted! Retrospection and verbatim PDF solutions are ready."); } });
   openRetrospection(attempt);
 }
 
@@ -2183,7 +2378,7 @@ function flipPill(it) {
 function retroCard(it, i) {
   const q = it.question, m = itemMarking(it), topic = topicOf(q), meta = metaOfQ(q), miss = it.status === "wrong" || it.status === "unanswered";
   const badge = { correct: `<span class="xpl g">${svg(ICON.check)}Correct (${signed(m.correct)})</span>`, wrong: `<span class="xpl c">${svg(ICON.x)}Incorrect (${signed(m.wrong)})</span>`, nokey: `<span class="xpl w">No answer key (not scored)</span>` }[it.status] || `<span class="xpl n">○ Unanswered (0.00)</span>`;
-  return `<article class="xc xqc"><div class="xqh"><div><span class="xqn">${esc(String(currentRetroAttempt && currentRetroAttempt.testType === QUICK_TYPE ? i + 1 : q.qNo || i + 1).replace(/^(?:Q\.?\s*)?(?=\d)/i, "Q."))}</span>${badge}${topic ? `<span class="xpl t">${esc(topic)}</span>` : ""}</div><div class="xqm"><span>[${esc(CONF_LABEL[it.confidence] || it.confidence)}]</span><span>${svg(ICON.clock)}${formatSec(it.timeSec)}</span>${flipPill(it)}</div></div>
+  return `<article class="xc xqc"><div class="xqh"><div><span class="xqn">${esc(String(currentRetroAttempt && [QUICK_TYPE, DECK_TYPE].includes(currentRetroAttempt.testType) ? i + 1 : q.qNo || i + 1).replace(/^(?:Q\.?\s*)?(?=\d)/i, "Q."))}</span>${badge}${topic ? `<span class="xpl t">${esc(topic)}</span>` : ""}${luckyAnswer(it) && (card => card && isLuckyCard(card))(cardById(cardKey(q))) ? `<span class="xpl w">★ Saved as Lucky-Right</span>` : ""}</div><div class="xqm"><span>[${esc(CONF_LABEL[it.confidence] || it.confidence)}]</span><span>${svg(ICON.clock)}${formatSec(it.timeSec)}</span>${flipPill(it)}${starBtn(q, "r:" + i)}</div></div>
     ${questionHtml(q)}${solvedRow(q, it)}${miss ? logBar(it, i) : ""}${solutionGrid(q)}
     <div class="xcf"><div class="xme">${meta.map(([l, v]) => `<span><b>${esc(l)}:</b> ${linkHtml(v)}</span>`).join("")}</div><div id="ai-${i}">${aiSlotHtml(it, i)}</div></div></article>`;
 }
@@ -2862,13 +3057,13 @@ function applySolution(q, x) {
 }
 
 /* ==================== UPLOAD DIALOG ==================== */
-let sniffed = null, sniffRun = 0, typeTouched = false, labelTouched = false, uploadBusy = false, goTimer = null;
+let sniffed = null, sniffRun = 0, typeTouched = false, labelTouched = false, uploadBusy = false;
 function setPdfStatus(msg, isError) { const el = $("pdf-status"); el.textContent = msg; el.classList.toggle("error", !!isError); }
 function setProgress(f) { const p = f === null ? 0 : Math.round(f * 100); $("pdf-pp").classList.toggle("hidden", f === null); $("pdf-prog").firstElementChild.style.width = p + "%"; $("pdf-prog").setAttribute("aria-valuenow", p); $("pdf-pct").textContent = p + "%"; }
 const labelFromFile = n => n.replace(/\.pdf$/i, "").replace(/[_+]+/g, " ").replace(/\s+/g, " ").trim().replace(/^.*$/, plainTitle);
 const srcPill = f => `<span class="src ${f.cls}">${esc(f.label)}</span>`;
 const BOOKLET_TEXT = "Question Booklet detected (no solutions inside). For automatic answer keys & explanations, please upload the matching Solutions PDF (e.g., `Test #X - Solutions`). Or paste a quick Answer Key (`1-c, 2-c, ...`) below to parse this 2-column Question Booklet anyway.";
-function upTab(t) { ["pdf", "json", "done"].forEach(k => $("up-" + k).classList.toggle("hidden", k !== t)); document.querySelectorAll("#up-tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.arg === (t === "json" ? "json" : "pdf"))); if (t !== "done") stopCountdown(); }
+function upTab(t) { ["pdf", "json", "done"].forEach(k => $("up-" + k).classList.toggle("hidden", k !== t)); document.querySelectorAll("#up-tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.arg === (t === "json" ? "json" : "pdf"))); $("up-tabs").classList.toggle("hidden", t === "done"); $("up-t").textContent = t === "done" ? "Upload Complete" : "Upload New PDF"; }
 /* o: { subject, ca, tab } preset by the button that opened the dialog */
 function openUpload(o) {
   closePops(); document.body.classList.remove("drawer"); o = o || {};
@@ -2965,7 +3160,8 @@ async function savePack(R, form, file) {
   if (form.topic) { pack.topic = form.topic; if (force && !topicsAdded(force).some(t => t.name.toLowerCase() === form.topic.toLowerCase())) (state.customTopics[force] = state.customTopics[force] || []).push({ name: form.topic, ca: false }); }
   step(0.99, "Saving to this browser…");
   if (!(await addLoadedPack(pack, true))) throw new Error("The quiz was built but could not be saved. Free some space and try again.");
-  setProgress(1); const auto = $("pdf-auto-start").checked, open = $("upload").open; pendingPdfFile = null; resetUpload(); showQuality(pack, R, auto && open); if (!open) showToast(`“${pack.title}” is ready: ${plural(n, "question")}.`);
+  setProgress(1); pendingPdfFile = null; resetUpload(); showQuality(pack, R);
+  if (!$("upload").open) { if (currentView === "dash" && !$("modal").open && !$("lightbox").open) $("upload").showModal(); else showToast(`“${dispTitle(pack.title)}” is saved in your library: ${plural(n, "question")}.`); }
 }
 
 /* ---------- Extraction Quality Check ---------- */
@@ -2988,20 +3184,18 @@ function qualityOf(p, R) {
     ...(R.failed && R.failed.length ? [row("w", "Pages Not Read", `Pages ${R.failed.join(", ")}`, "The AI did not return these pages. Run it again to retry.")] : [])
   ] };
 }
-function showQuality(p, R, auto) {
-  const q = qualityOf(p, R), bad = q.rows.filter(r => r.s === "w").length, id = esc(p.packId), ic = { ok: ICON.check, w: ICON.warn, none: ICON.info };
-  $("up-done").innerHTML = `<div class="qc-h" ${bad ? `data-w="1"` : ""}>${svg(bad ? ICON.warn : ICON.done)}<span>${bad ? `Extraction Quality Check: ${plural(bad, "point")} to look at` : "Extraction Quality Check: all clear"}</span></div><p class="qc-t">${esc(p.title)}</p><p class="qc-l">${q.line.map(([k, v, w]) => `<span class="${w ? "w" : ""}">${k}: <b>${v}</b></span>`).join("")}</p>
+/* The test is already saved when this opens. Nothing starts by itself: start now, or keep it for later. */
+function showQuality(p, R) {
+  const q = qualityOf(p, R), bad = q.rows.filter(r => r.s === "w").length, id = esc(p.packId), ic = { ok: ICON.check, w: ICON.warn, none: ICON.info }, exact = !R.report.unchecked && !(R.report.auditBad || []).length;
+  $("up-done").innerHTML = `<div class="uc"><span class="uc-i">${svg(ICON.check)}</span><h4>PDF Saved to Your Library!</h4><div class="uc-p"><span class="xpl t">${esc(dispTitle(p.title))}</span><span class="xpl g">${plural(p.questions.length, "Question")} Extracted${exact ? " Verbatim" : ""}</span><span class="xpl n">${esc(SUBJ[packInfo(p).main].name)}</span><span class="xpl n">${esc(packType(p))}</span></div>
+      <p>All questions are saved for Quick Subject Quizzes, Custom Quiz Builder, and future tests. Would you like to start this test now or take it later?</p>
+      <div class="uc-b"><button class="xb" data-act="up-later" data-arg="${id}">Save for Later</button><button class="xb bl2 pri" id="qc-start" data-act="up-start" data-arg="${id}">Start Exam Now →</button></div></div>
+    <details class="uc-d" ${bad ? "open" : ""}><summary ${bad ? `data-w="1"` : ""}>${bad ? `Extraction Quality Check: ${plural(bad, "point")} to look at` : "Extraction Quality Check: all clear"}</summary><p class="qc-l">${q.line.map(([k, v, w]) => `<span class="${w ? "w" : ""}">${k}: <b>${v}</b></span>`).join("")}</p>
     <div class="qc">${q.rows.map(r => `<div class="${r.s}">${svg(ic[r.s])}<b>${r.l}</b><p>${r.v}${r.note ? `<small>${esc(r.note)}</small>` : ""}</p></div>`).join("")}</div>
-    <div class="up-f"><span class="count" id="go-count" role="status"></span>${q.sparse && !p.parsedBy ? `<button class="btn aib" data-act="ai-again" data-arg="${id}">Retry with Free AI Parser</button>` : ""}${q.blind ? `<button class="btn aib" data-act="ai-tag" data-arg="${id}">Auto-Classify Topics with AI</button>` : ""}<button class="btn out" data-act="up-discard" data-arg="${id}">Discard</button><button class="btn out" data-act="up-again">Upload Another</button><button class="btn out" data-act="edit-pack" data-arg="${id}">${q.noKey ? "Add Answer Key" : "Edit Tags"}</button><button class="btn pri" id="qc-start" data-act="up-start" data-arg="${id}">Start Test</button></div>`;
+    <div class="up-f">${q.sparse && !p.parsedBy ? `<button class="btn aib" data-act="ai-again" data-arg="${id}">Retry with Free AI Parser</button>` : ""}${q.blind ? `<button class="btn aib" data-act="ai-tag" data-arg="${id}">Auto-Classify Topics with AI</button>` : ""}<button class="btn out" data-act="up-discard" data-arg="${id}">Discard</button><button class="btn out" data-act="up-again">Upload Another</button><button class="btn out" data-act="edit-pack" data-arg="${id}">${q.noKey ? "Add Answer Key" : "Edit Tags"}</button></div></details>`;
   lastBuilt = { p, R }; upTab("done");
-  if (auto && !bad) startCountdown(p.packId);
 }
 let lastBuilt = null, lastFile = null;
-function startCountdown(id) {
-  let t = 5; const tick = () => { if (!$("upload").open) return stopCountdown(); if (t <= 0) { stopCountdown(); ACT["up-start"](id); return; } $("go-count").innerHTML = `Opening Exam Mode in ${t}… <button class="link" data-act="up-stay" style="text-decoration:underline">Stay here</button>`; t--; };
-  stopCountdown(); tick(); goTimer = setInterval(tick, 1000);
-}
-function stopCountdown() { clearInterval(goTimer); goTimer = null; if ($("go-count")) $("go-count").textContent = ""; }
 
 /* ==================== OPTIONAL AI ASSISTANT (YOUR OWN KEY) ====================
    Off by default. Nothing is sent anywhere until you press an AI button.
@@ -3152,7 +3346,7 @@ async function aiClassify(id, btn) {
   const p = packById(id); if (!p || aiTagging) return; if (aiNeed()) return;
   const todo = untagged(p), c = aiConf(), P = AI[c.provider], text0 = btn.textContent, pool = getPool(), res = new Map(); if (!todo.length) { showToast("Every question already has a subject."); return; }
   const subs = SUBJECTS.filter(s => s.key !== "full"), names = k => pool.bySubject[k].topics.filter(t => !(k === "current" && !t.custom)).map(t => t.label), list = subs.map(s => `${s.key} = ${s.name}: ${names(s.key).slice(0, 60).join(" | ") || "(no topics yet)"}`).join("\n");
-  aiTagging = true; btn.disabled = true; stopCountdown(); let err = null;
+  aiTagging = true; btn.disabled = true; let err = null;
   try {
     for (let i = 0; i < todo.length; i += P.batch) {
       btn.textContent = `Classifying ${Math.min(todo.length, i + P.batch)} of ${todo.length}…`;
@@ -3163,7 +3357,7 @@ async function aiClassify(id, btn) {
   if (res.size) { eachCopy(q => res.has(q.id), q => { const r = res.get(q.id); q.subject = r.s; if (r.t) q.topic = r.t; }); if (p.subject === "auto" || !p.subject) touch("packs", p.packId); await saveState(); if (currentView === "dash") renderDash(); }
   aiTagging = false; btn.disabled = false; btn.textContent = text0;
   const by = {}; res.forEach(r => { by[SUBJ[r.s].name] = (by[SUBJ[r.s].name] || 0) + 1; });
-  if (res.size) { showToast(`Classified ${res.size} of ${todo.length}: ${Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `${k} ${n}`).join(", ")}.${err ? " " + err.message : ""}`); if ($("modal").open && $("ep-title")) $("modal").close(); if ($("upload").open && lastBuilt && lastBuilt.p.packId === id) showQuality(p, lastBuilt.R, false); }
+  if (res.size) { showToast(`Classified ${res.size} of ${todo.length}: ${Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, n]) => `${k} ${n}`).join(", ")}.${err ? " " + err.message : ""}`); if ($("modal").open && $("ep-title")) $("modal").close(); if ($("upload").open && lastBuilt && lastBuilt.p.packId === id) showQuality(p, lastBuilt.R); }
   else showToast(err ? err.message : "The AI returned no usable topics.", true);
 }
 
@@ -3207,8 +3401,13 @@ const ACT = {
   "side-topics": k => { if (expanded.has(k)) expanded.delete(k); else expanded.add(k); renderSide(); const b = document.querySelector("[data-act=side-topics]"); if (b) b.focus(); },
   "side-topic": k => { topicFilter = topicFilter === k ? null : k; document.body.classList.remove("drawer"); renderSide(); renderTopics(); renderPacks(); },
   "find-topic": k => { goSubject(k.split("::")[0]); topicFilter = k; renderTopics(); renderPacks(); }, "find-question": k => { closePops(); showQuestion(k); },
-  upload: () => openUpload(), "up-close": () => $("upload").close(), "up-tab": t => openUpload({ tab: t }), "up-again": () => { resetUpload(); openUpload(); }, "up-stay": stopCountdown, "up-discard": id => { stopCountdown(); const p = packById(id); if (p) { state.packs = state.packs.filter(x => x !== p); touch("packs", id); saveState(); renderDash(); } resetUpload(); openUpload(); showToast("Import discarded."); },
-  "up-start": id => { stopCountdown(); $("upload").close(); startPack(id); },
+  upload: () => openUpload(), "up-close": () => $("upload").close(), "up-tab": t => openUpload({ tab: t }), "up-again": () => { resetUpload(); openUpload(); }, "up-discard": id => { const p = packById(id); if (p) { state.packs = state.packs.filter(x => x !== p); touch("packs", id); saveState(); renderDash(); } resetUpload(); openUpload(); showToast("Import discarded."); },
+  "up-start": id => { $("upload").close(); startPack(id); },
+  "up-later": id => { const p = packById(id); $("upload").close(); statusFilter = "All"; setTab("packs"); showToast(p ? `Saved ${dispTitle(p.title)} to your library` : "Saved to your library"); },
+  star: toggleStar, "revise-due": reviseDue, "stage-jump": d => { vaultQ = ""; vaultType = vaultSubj = vaultStatus = "all"; setTab("vault"); vaultStage = d; renderVault(); }, "vault-stage": k => { vaultStage = vaultStage === k ? "all" : k; vaultShown = 20; renderVault(); },
+  "deck-kind": k => { flushCardNote(); deck.kind = k; newRound(); renderDeck(); }, "deck-mode": m => { flushCardNote(); deck.mode = m; deck.back = false; renderDeck(); }, "deck-flip": deckFlip, "deck-move": d => deckMove(Number(d)), "deck-got": () => deckRate(true), "deck-again": () => deckRate(false), "deck-round": () => { newRound(); renderDeck(true); }, "deck-quiz": startDeckQuiz,
+  "deck-more": () => { deck.shown += 20; renderDeck(); }, "deck-open": id => { flushCardNote(); if (deckOpen.has(id)) deckOpen.delete(id); else deckOpen.add(id); renderDeck(); },
+  "deck-drop": id => { flushCardNote(); dropCard(id, () => { deck.got.delete(id); deck.back = false; renderSide(); renderDeck(deck.mode === "flip"); showToast("Removed from Flashcards."); }); },
   "ai-settings": () => openAiSettings(), "ai-parse": aiParsePdf, "ai-stop": () => { if (aiStop) aiStop.abort(); }, "ai-tag": aiClassify, "ai-explain": i => aiExplain(Number(i)),
   "ai-again": id => { if (aiNeed()) return; const f = lastFile; if (!f) return; state.packs = state.packs.filter(p => p.packId !== id); touch("packs", id); saveState(); renderDash(); setPendingPdf(f).then(aiParsePdf); },
   export: () => { closePops(); exportHistoryBackup(); }, restore: () => { closePops(); $("restore-input").click(); }, reset: () => { closePops(); resetHistory(); },
@@ -3257,6 +3456,8 @@ document.addEventListener("change", e => {
   if (t.dataset.topic) toggleTopic(t.dataset.topic, t.checked);
   else if (t.dataset.note) { noteEl = t; flushNote(); }
   else if (t.dataset.vnote) setVaultNote(t.dataset.vnote, t.value);
+  else if (t.dataset.cnote) { cardNoteEl = t; flushCardNote(); }
+  else if (t.id === "deck-subj") { flushCardNote(); deck.subj = t.value; newRound(); renderDeck(); }
   else if (t.id === "retro-topic") renderRetroList();
   else if (t.id === "vt" || t.id === "v-subj" || t.id === "v-status") { vaultType = $("vt").value; vaultSubj = $("v-subj").value; vaultStatus = $("v-status").value; vaultShown = 20; renderVaultList(); }
   else if (t.id === "pdf-subject") subjectPicked(); else if (t.id === "pdf-type") typePicked();
@@ -3273,15 +3474,18 @@ document.addEventListener("change", e => {
   }
 });
 document.addEventListener("input", e => {
-  if (e.target.dataset.note) noteTyped(e.target); else if (e.target.id === "search") renderSearch(); else if (e.target.id === "retro-search") renderRetroList(); else if (e.target.id === "vq") { vaultQ = e.target.value; vaultShown = 20; renderVaultList(); }
+  if (e.target.dataset.note) noteTyped(e.target); else if (e.target.dataset.cnote) cardNoteTyped(e.target); else if (e.target.id === "search") renderSearch(); else if (e.target.id === "retro-search") renderRetroList(); else if (e.target.id === "vq") { vaultQ = e.target.value; vaultShown = 20; renderVaultList(); }
   else if (e.target.id === "pdf-label") labelTouched = !!e.target.value.trim(); else if (e.target.id === "pdf-key") keyTyped();
   else if (e.target.id === "sf-color") { const c = e.target.value; $("sf-icons").style.setProperty("--ac", c); document.querySelectorAll(".sw").forEach(b => b.classList.toggle("on", b.dataset.arg.toLowerCase() === c.toLowerCase())); }
 });
 $("search").addEventListener("focus", () => { if (state) renderSearch(); });
 $("modal").addEventListener("close", () => { if (activeSession && currentView === "exam") qStartTime = Date.now(); refreshIfStale(); });
-$("upload").addEventListener("close", () => { stopCountdown(); if (uploadBusy) showToast("Still working. The quality check opens here when it is done."); refreshIfStale(); });
+$("upload").addEventListener("close", () => { if (uploadBusy) showToast("Still working. You will be told here when it is done."); refreshIfStale(); });
 document.addEventListener("toggle", e => { const s = e.target.closest && e.target.closest("[id^=ai-]"); if (s && currentRetroAttempt && e.target.classList.contains("ai")) { const it = currentRetroAttempt.items[Number(s.id.slice(3))]; if (it) { if (e.target.open) aiClosed.delete(it); else aiClosed.add(it); } } }, true);
 $("lb-stage").addEventListener("wheel", e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12)); } }, { passive: false });
+let tabbed = false; // the last focus came from the Tab key, not from a click
+document.addEventListener("keydown", e => { if (e.key === "Tab") tabbed = true; }, true);
+document.addEventListener("pointerdown", () => { tabbed = false; }, true);
 document.addEventListener("keydown", e => {
   if (!state) return;
   if ($("lightbox").open) { if (e.key === "+" || e.key === "=") setZoom(zoom * 1.35); else if (e.key === "-") setZoom(zoom / 1.35); return; }
@@ -3293,6 +3497,10 @@ document.addEventListener("keydown", e => {
   if (ae && ae.id === "search" && e.key === "Enter") { const b = $("pop-search").querySelector("[data-act]"); if (b) b.click(); return; }
   if (ae && ae.id === "nt-name" && e.key === "Enter") { ACT["add-topic-inline"](); return; }
   if (ae && (ae.classList.contains("vnote") || ae.dataset.note) && e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ae.blur(); return; }
+  if (deckLive() && !["INPUT", "TEXTAREA", "SELECT", "SUMMARY"].includes(tag)) {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); deckMove(e.key === "ArrowRight" ? 1 : -1); return; }
+    if (e.key === " " && !(tag === "BUTTON" && tabbed)) { e.preventDefault(); if (tag === "BUTTON") ae.blur(); if (!e.repeat) deckFlip(); return; } // a button reached with Tab keeps its own Space
+  }
   if (!activeSession || currentView !== "exam" || ["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
   const k = e.key.toLowerCase();
   if (e.key === "ArrowRight") { e.preventDefault(); moveQuestion(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); moveQuestion(-1); }
@@ -3306,7 +3514,7 @@ document.addEventListener("keydown", e => {
   document.addEventListener("drop", e => { if (!has(e)) return; e.preventDefault(); dz.classList.remove("drag"); const f = e.dataTransfer.files[0]; if (state && f && $("upload").open) { if (/\.json$/i.test(f.name)) readJson(f, async d => { if (await addLoadedPack(d)) $("upload").close(); }, "Could not parse JSON file: "); else setPendingPdf(f); } });
 })();
 document.addEventListener("visibilitychange", () => { if (!state) return; if (document.hidden) { saveLive(); if (WS.uid && Sync.gen !== Sync.clean) schedule(0); } else { refreshIfStale(); pullSoon(20000); } });
-window.addEventListener("pagehide", () => { flushNote(); if (activeSession && currentView === "exam") flushCurrentQuestionTime(); saveLive(); });
+window.addEventListener("pagehide", () => { flushNote(); flushCardNote(); if (activeSession && currentView === "exam") flushCurrentQuestionTime(); saveLive(); });
 
 /* Works even when the app itself cannot start */
 async function rescue() {
@@ -3362,8 +3570,8 @@ async function peekGuest() {
   try {
     const db = await rawOpen(DB_NAME), t = db.transaction(STORES, "readonly"), q = r => new Promise((a, b) => { r.onsuccess = () => a(r.result); r.onerror = () => b(r.error); });
     const [packs, tries, mist, meta] = await Promise.all([q(t.objectStore("packs").getAllKeys()), q(t.objectStore("attempts").count()), q(t.objectStore("vault").count()), q(t.objectStore("meta").getAll())]); db.close();
-    const st = (meta.find(m => m.key === "state") || {}).v || {}, own = packs.filter(id => !isBuiltin(id)).length, old = legacySources(st.legacySeen).length, full = o => Object.keys(o || {}).length, exams = meta.filter(m => /^sess/.test(m.key) && m.key !== "sessionLive").length;
-    return { has: !!(own || tries || mist || exams || old || full(st.customSubjects) || full(st.customTopics) || full(st.doneTopics) || full(st.doneSubjects)), packs: own, tries, stamp: String(st.updatedAt || 0) };
+    const st = (meta.find(m => m.key === "state") || {}).v || {}, own = packs.filter(id => !isBuiltin(id)).length, old = legacySources(st.legacySeen).length, full = o => Object.keys(o || {}).length, cards = meta.filter(m => m.key.startsWith("fc:")).length, exams = meta.filter(m => /^sess/.test(m.key) && m.key !== "sessionLive").length;
+    return { has: !!(own || tries || mist || cards || exams || old || full(st.customSubjects) || full(st.customTopics) || full(st.doneTopics) || full(st.doneSubjects)), packs: own, tries, stamp: String(st.updatedAt || 0) };
   } catch (e) { const d = store.get(STORAGE_KEY), a = d && d.attempts ? d.attempts.length : 0, k = d && d.packs ? d.packs.filter(p => !isBuiltin(p.packId)).length : 0; return { has: !!(a || k), packs: k, tries: a, stamp: String((d && d.updatedAt) || 0) }; }
 }
 function detach() { if (channel) channel.close(); channel = null; if (DB.db) DB.db.close(); DB.db = null; DB.mode = "idb"; dirty = freshDirty(); sizes.clear(); state = null; sessions = new Map(); shadow = { u: {} }; tracked = false; encCache.clear(); }
@@ -3436,7 +3644,7 @@ function onUser(u) {
 /* Saves the running exam, forgets everything in memory and starts clean */
 async function leave(toGate) {
   if (Auth.leaving) return; Auth.leaving = true; if (activeSession) { suspendSession(); await lastLive; } clearTimeout(Sync.timer); document.querySelectorAll("dialog[open]").forEach(d => d.close()); $("app-shell").classList.add("fade"); await nap(240);
-  $("app-shell").classList.add("hidden"); if (toGate) { tabStore.set("mp_gate", "1"); store.del("mp_mode"); } detach(); currentRetroAttempt = null; WS = { uid: null, user: null }; ["side", "packs", "s-packs", "quick", "hello", "perf", "weak", "vlist", "history", "retro-list", "exam-q", "me-slot"].forEach(id => { $(id).innerHTML = ""; }); location.reload();
+  $("app-shell").classList.add("hidden"); if (toGate) { tabStore.set("mp_gate", "1"); store.del("mp_mode"); } detach(); currentRetroAttempt = null; WS = { uid: null, user: null }; ["side", "packs", "s-packs", "quick", "hello", "perf", "daily", "weak", "vlist", "tab-cards", "history", "retro-list", "exam-q", "me-slot"].forEach(id => { $(id).innerHTML = ""; }); location.reload();
 }
 async function signOutNow(sure) {
   if (uploadBusy) { showToast("Wait until the PDF is finished, then sign out."); return; } closePops();
@@ -3465,7 +3673,7 @@ function authUnavailable() {
   $("ticker").addEventListener("mouseenter", () => go(0)); $("ticker").addEventListener("mouseleave", () => go(1));
   $("g-signin").addEventListener("click", googleSignIn); $("guest-btn").addEventListener("click", () => { Auth.run++; if (!Auth.opening) openApp(null); });
   window.addEventListener("online", () => { if (WS.uid) { if (!cloud) setSync("offline", "Reload the page to reconnect."); else { Sync.pull = true; syncNow(); } } }); window.addEventListener("offline", () => { if (WS.uid) setSync("offline", "Your work is safe on this device and will sync when the connection is back."); });
-  window.addEventListener("focus", () => pullSoon(20000)); setInterval(() => { if (!document.hidden) pullSoon(110000); }, 30000);
+  window.addEventListener("focus", () => { checkDay(); pullSoon(20000); }); setInterval(() => { if (!document.hidden) { checkDay(); pullSoon(110000); } }, 30000);
   const s = store.get("mp_session"), gate = IS_FILE || !!tabStore.get("mp_gate"); tabStore.del("mp_gate");
   if (s && s.mode === "guest") openApp(null); else if (gate && !s) showGate(); else Auth.timer = setTimeout(authUnavailable, s ? 6000 : 9000); // normally Firebase answers well before this
 })();
